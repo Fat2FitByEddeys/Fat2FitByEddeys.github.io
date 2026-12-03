@@ -6,7 +6,10 @@
   box-sizing: border-box;
 }
 
-html {
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
   scroll-behavior: smooth;
 }
 
@@ -30,8 +33,8 @@ h6 {
 }
 
 h2 {
-  font-size: 70px;
-  line-height: 1;
+  font-size: clamp(32px, 4.5vw, 66px);
+  line-height: 1.08;
 }
 
 h3 {
@@ -2702,275 +2705,29 @@ li {
   opacity: 0.9;
 }
 
-/* MOBILE */
-
-@media (max-width: 900px) {
-  .pass-hero-card {
-    grid-template-columns: 1fr;
-  }
-
-  .pass-hero-image img {
-    height: 320px;
-  }
-
-  .founder-pt-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 768px) {
-  body {
-    font-size: 18px;
-  }
-
-  h2 {
-    font-size: 38px;
-  }
-
-  h3 {
-    font-size: 24px;
-  }
-
-  p,
-  li {
-    font-size: 16px;
-    line-height: 1.8;
-  }
-
-  .nav {
-    height: 70px;
-    padding: 16px 20px;
-  }
-
-  .hamburger {
-    display: flex;
-  }
-
-  .menu {
-    position: fixed;
-    top: 70px;
-    right: -100%;
-    width: 270px;
-    height: calc(100vh - 70px);
-    background: rgba(0, 0, 0, 0.98);
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: flex-start;
-    gap: 18px;
-    padding: 30px 25px;
-    transition: 0.4s;
-    overflow-y: auto;
-  }
-
-  .menu.active {
-    right: 0;
-  }
-
-  .hero {
-    padding: 110px 24px 60px;
-  }
-
-  .hero h1 {
-    font-size: 64px;
-  }
-
-  .hero h3 {
-    font-size: 20px;
-  }
-
-  .section {
-    padding: 80px 20px;
-  }
-
-  .split {
-    flex-direction: column;
-    gap: 35px;
-    align-items: flex-start;
-  }
-
-  .terminal {
-    padding: 25px;
-  }
-
-  .location-content {
-    grid-template-columns: 1fr;
-    gap: 35px;
-  }
-
-  .section-header-center h2 {
-    font-size: 38px;
-  }
-
-  /* Responsive Process Headline in 3-Month Pass Section */
-  .pass-steps-container .section-header-center h2,
-  .online-pass-section .section-header-center h2 {
-    font-size: 34px !important;
-    letter-spacing: 1px;
-  }
-
-  .location-hero {
-    height: 240px;
-  }
-
-  .location-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-  }
-
-  .location-image {
-    height: 160px;
-  }
-
-  .location-map-btn {
-    width: 100%;
-    text-align: center;
-  }
-
-  .room-media {
-    grid-template-columns: 1fr;
-  }
-
-  .room-media img {
-    height: 230px;
-  }
-
-  .program-modal-box {
-    padding: 28px 20px;
-  }
-
-  .terms {
-    grid-template-columns: 1fr;
-  }
-
-  .coach-container {
-    flex-direction: column;
-  }
-
-  .coach-section {
-    padding: 80px 20px;
-  }
-
-  .coach-image img {
-    width: 100%;
-  }
-
-  .packages-grid {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
-
-  .business-details-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .routine-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-
-  .founder-pt-card {
-    padding: 30px 20px;
-  }
-
-  .founder-pt-card h2 {
-    font-size: 36px;
-  }
-
-  .pt-price {
-    font-size: 46px;
-  }
-
-  .pass-hero-info {
-    padding: 25px 20px;
-  }
-
-  .pass-current-price {
-    font-size: 36px;
-  }
-
-  .pass-steps-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .reg-modal-box {
-    padding: 25px 18px;
-  }
-
-  .reg-step-title {
-    font-size: 24px;
-  }
-
-  .reg-field-row {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-
-  .invoice-header {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .invoice-body {
-    grid-template-columns: 1fr;
-  }
-
-  .invoice-meta-strip {
-    flex-direction: column;
-  }
-
-  .invoice-table-wrap {
-    overflow-x: auto;
-  }
-
-  .reg-invoice-actions {
-    flex-direction: column;
-  }
-
-  .reg-invoice-actions .register-now-btn,
-  .reg-invoice-actions .reg-secondary-btn {
-    min-width: 100%;
-  }
-
-  .villa-only-grid,
-  .villa-routine-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .villa-dual-pricing-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .villa-thumb-strip {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 6px;
-  }
-
-  .villa-thumb-strip img {
-    height: 54px;
-  }
-
-  .villa-comparison-card {
-    padding: 22px 14px;
-  }
-
-  .villa-comparison-header h3 {
-    font-size: 26px;
-  }
-}
-
 /* =========================================================
    [NEW/UPDATED] VILLA-ONLY SHOWCASE, DOUBLE SHARING GALLERY,
    DUAL PRICING MATRIX, COMPARISON TABLE & CUSTOM DATE INPUT
+   (Placed BEFORE @media breakpoints so responsive rules cleanly override)
    ========================================================= */
 
 .villa-only-grid {
-  grid-template-columns: repeat(2, minmax(320px, 520px));
+  grid-template-columns: repeat(2, minmax(0, 520px));
   max-width: 1120px;
   justify-content: center;
 }
 
+.hotel-package-card,
+.routine-col,
+.villa-duration-col,
+.policy-card,
+.pass-step-card,
+.founder-pt-item {
+  min-width: 0;
+}
+
 .villa-routine-grid {
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   max-width: 920px;
 }
 
@@ -2997,7 +2754,7 @@ li {
 .hotel-package-header span:not(.tier-eyebrow-pill) {
   display: block;
   font-family: "Anton", sans-serif;
-  font-size: 28px;
+  font-size: clamp(22px, 2.3vw, 28px);
   letter-spacing: 1px;
   color: #fff;
 }
@@ -3035,7 +2792,7 @@ li {
 /* Dual 30-Day & 15-Day Pricing Grid inside Villa Cards */
 .villa-dual-pricing-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 12px;
   margin-bottom: 14px;
 }
@@ -3049,6 +2806,7 @@ li {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: space-between;
 }
 
 .villa-duration-col.villa-duration-15d {
@@ -3057,9 +2815,10 @@ li {
 }
 
 .villa-duration-col h3 {
-  font-size: 30px;
+  font-size: clamp(24px, 2.4vw, 30px);
   margin: 4px 0 4px;
   color: #fff;
+  word-break: break-word;
 }
 
 .villa-duration-col.villa-duration-15d h3 {
@@ -3081,9 +2840,11 @@ li {
   display: inline-block;
   font-size: 10.5px;
   font-weight: 700;
-  padding: 3px 9px;
+  padding: 4px 10px;
   border-radius: 12px;
   letter-spacing: 0.3px;
+  max-width: 100%;
+  line-height: 1.3;
 }
 
 .pay-rule-pill.advance {
@@ -3114,14 +2875,16 @@ li {
 
 .villa-comparison-header h3 {
   font-family: "Anton", sans-serif;
-  font-size: 34px;
+  font-size: clamp(24px, 3vw, 34px);
   letter-spacing: 1px;
   color: #fff;
   margin: 6px 0 24px;
 }
 
 .comparison-table-scroll {
+  width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .villa-comparison-table {
@@ -3248,6 +3011,514 @@ li {
   line-height: 1.4;
 }
 
+/* Allow long labels & values in summary/invoice rows to wrap cleanly */
+.reg-summary-row,
+.invoice-row {
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.reg-summary-row span:last-child,
+.invoice-row span:last-child {
+  text-align: right;
+  word-break: break-word;
+}
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS (LAPTOP -> TABLET -> MOBILE)
+   Strictly ordered descending so narrower screens win cleanly
+   ========================================================= */
+
+/* Standard & Small Laptops (1081px - 1320px) */
+@media (max-width: 1320px) {
+  .nav {
+    padding: 14px 20px;
+  }
+
+  .menu {
+    gap: 14px;
+  }
+
+  .menu a {
+    font-size: 12.5px;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+  }
+
+  .nav-btn {
+    padding: 8px 14px;
+  }
+
+  .hero {
+    padding: 110px 45px 70px;
+  }
+
+  .hero h1 {
+    font-size: 88px;
+  }
+
+  .section {
+    padding: 90px 36px;
+  }
+
+  .split {
+    gap: 45px;
+  }
+
+  .packages-grid,
+  .villa-only-grid {
+    gap: 24px;
+  }
+
+  .coach-section {
+    padding: 85px 36px;
+  }
+
+  .coach-container {
+    gap: 40px;
+  }
+
+  .coach-image img {
+    width: 320px;
+  }
+}
+
+/* Compact Laptops & Landscape Tablets (<= 1080px): Switch to Hamburger Nav */
+@media (max-width: 1080px) {
+  .nav {
+    height: 70px;
+    padding: 16px 22px;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .menu {
+    position: fixed;
+    top: 70px;
+    right: -100%;
+    width: 280px;
+    height: calc(100vh - 70px);
+    background: rgba(0, 0, 0, 0.98);
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 30px 25px;
+    transition: 0.35s ease;
+    overflow-y: auto;
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .menu.active {
+    right: 0;
+  }
+
+  .menu a {
+    font-size: 15px;
+    letter-spacing: 0.8px;
+  }
+
+  .hero {
+    padding: 105px 30px 65px;
+  }
+
+  .hero h1 {
+    font-size: 74px;
+  }
+
+  .section {
+    padding: 80px 24px;
+  }
+
+  .section-header-center h2 {
+    font-size: 46px;
+  }
+
+  .pass-hero-card {
+    grid-template-columns: 340px 1fr;
+  }
+
+  .villa-only-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Tablets & Small Screens (<= 900px) */
+@media (max-width: 900px) {
+  .split {
+    flex-direction: column;
+    gap: 35px;
+    align-items: stretch;
+  }
+
+  .pass-hero-card {
+    grid-template-columns: 1fr;
+  }
+
+  .pass-hero-image img {
+    height: 300px;
+  }
+
+  .founder-pt-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .villa-only-grid {
+    grid-template-columns: 1fr;
+    max-width: 580px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .villa-routine-grid,
+  .routine-grid {
+    grid-template-columns: 1fr;
+    max-width: 580px;
+  }
+
+  .location-content {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .coach-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .coach-image img {
+    width: 100%;
+    max-width: 360px;
+  }
+
+  .terms,
+  .terms-overview-grid,
+  .policy-pillars-grid,
+  .refund-timeline {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile Phones (<= 768px) */
+@media (max-width: 768px) {
+  body {
+    font-size: 16px;
+  }
+
+  h2 {
+    font-size: 34px;
+    line-height: 1.12;
+  }
+
+  h3 {
+    font-size: 22px;
+  }
+
+  p,
+  li {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .hero {
+    padding: 100px 20px 60px;
+    min-height: auto;
+  }
+
+  .hero h1 {
+    font-size: 56px;
+  }
+
+  .hero h3 {
+    font-size: 19px;
+  }
+
+  .section {
+    padding: 64px 16px;
+  }
+
+  .container {
+    padding: 0 12px;
+  }
+
+  .terminal {
+    padding: 22px 18px;
+  }
+
+  .section-header-center {
+    margin-bottom: 35px;
+  }
+
+  .section-header-center h2 {
+    font-size: 34px;
+  }
+
+  .pass-steps-container .section-header-center h2,
+  .online-pass-section .section-header-center h2 {
+    font-size: 32px !important;
+    letter-spacing: 1px;
+  }
+
+  .hotel-main-image img {
+    height: 220px;
+  }
+
+  .hotel-package-content {
+    padding: 20px 18px 8px;
+  }
+
+  .villa-thumb-strip {
+    gap: 6px;
+    padding: 0 16px 14px;
+  }
+
+  .villa-thumb-strip img {
+    height: 54px;
+  }
+
+  .villa-comparison-card {
+    padding: 22px 14px;
+  }
+
+  .villa-comparison-table {
+    font-size: 13px;
+    min-width: 500px;
+  }
+
+  .villa-comparison-table th,
+  .villa-comparison-table td {
+    padding: 10px 10px;
+  }
+
+  .villa-coverage-banner {
+    font-size: 12.5px;
+    padding: 10px 16px;
+  }
+
+  .routine-duration-switcher {
+    flex-direction: column;
+    max-width: 320px;
+    gap: 8px;
+  }
+
+  .location-section,
+  .online-pass-section,
+  .founder-pt-section,
+  .coach-section,
+  .terms-section,
+  .instagram-section {
+    padding: 64px 16px;
+  }
+
+  .location-hero {
+    height: 220px;
+  }
+
+  .location-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .location-image {
+    height: 150px;
+  }
+
+  .location-map-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .room-media {
+    grid-template-columns: 1fr;
+  }
+
+  .room-media img {
+    height: 220px;
+  }
+
+  .program-modal,
+  .reg-modal {
+    padding: 10px;
+  }
+
+  .program-modal-box,
+  .reg-modal-box {
+    width: 100%;
+    padding: 24px 16px;
+    border-radius: 14px;
+    max-height: 92vh;
+    height: auto;
+  }
+
+  .close-program,
+  .close-registration {
+    width: 38px;
+    height: 38px;
+    font-size: 26px;
+    top: 14px;
+    right: 14px;
+  }
+
+  .program-modal-box h2 {
+    font-size: 24px;
+    padding-right: 44px;
+  }
+
+  .reg-step-title {
+    font-size: 24px;
+    padding-right: 40px;
+  }
+
+  .reg-section-block {
+    padding: 16px 14px;
+  }
+
+  .reg-field-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .lightbox-prev,
+  .lightbox-next {
+    padding: 10px 14px;
+    font-size: 22px;
+  }
+
+  .lightbox-prev {
+    left: 8px;
+  }
+
+  .lightbox-next {
+    right: 8px;
+  }
+
+  .packages-grid {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .business-details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .founder-pt-card {
+    padding: 28px 18px;
+  }
+
+  .founder-pt-card h2 {
+    font-size: 32px;
+  }
+
+  .pt-price {
+    font-size: 44px;
+  }
+
+  .pass-hero-info {
+    padding: 24px 18px;
+  }
+
+  .pass-current-price {
+    font-size: 36px;
+  }
+
+  .pass-steps-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .invoice-header {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px 16px 12px;
+  }
+
+  .invoice-body {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+
+  .invoice-meta-strip {
+    flex-direction: column;
+    padding: 12px 16px;
+  }
+
+  .invoice-table-wrap {
+    overflow-x: auto;
+    padding: 8px 16px 16px;
+  }
+
+  .invoice-confirmed {
+    margin: 4px 16px 16px;
+  }
+
+  .reg-invoice-actions {
+    flex-direction: column;
+  }
+
+  .reg-invoice-actions .register-now-btn,
+  .reg-invoice-actions .reg-secondary-btn {
+    min-width: 100%;
+  }
+
+  .person img {
+    width: 100%;
+    max-width: 280px;
+    height: 300px;
+  }
+}
+
+/* Small Smartphones (<= 480px) */
+@media (max-width: 480px) {
+  .hero h1 {
+    font-size: 46px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+  }
+
+  .hero-buttons .hero-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .villa-dual-pricing-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .package-btn-group {
+    flex-direction: column;
+  }
+
+  .package-btn-group .register-now-btn {
+    width: 100%;
+  }
+
+  .hotel-price-box {
+    padding: 18px 14px;
+  }
+
+  .location-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .location-image {
+    height: 190px;
+  }
+
+  .reg-radio-row {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .pass-cta-btn {
+    width: 100%;
+    padding: 14px 18px;
+    font-size: 15px;
+  }
+}
+
 /* PRINT STYLES */
 
 @media print {
@@ -3257,6 +3528,8 @@ li {
 
   body, html {
     height: auto !important;
+    max-width: none !important;
+    overflow: visible !important;
     background: #fff !important;
     margin: 0 !important;
     padding: 0 !important;
