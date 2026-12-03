@@ -47,9 +47,11 @@ serve(async (req) => {
       auth: { persistSession: false },
     });
 
+    // [NEW/UPDATED] Support flexible "Join Any Date" (Single Premium) as well as "1st / 15th" batches (Double Sharing)
+    // Note: Hostel & Resort packages are commented out in create-order/index.ts; only Villa & Online packages are active.
     const joiningDateStr = bookingData.isOnline
       ? (bookingData.month || "Immediate Activation")
-      : `${bookingData.month || ""} ${bookingData.day || ""}`.trim();
+      : (bookingData.scheduleDisplay || `${bookingData.month || ""} ${bookingData.day === "1" ? "1st" : bookingData.day === "15" ? "15th" : bookingData.day || ""}`.trim());
 
     const basePayload = {
       booking_id: bookingData.bookingId || null,
@@ -218,9 +220,10 @@ serve(async (req) => {
 
       drawProgRow('Program Package', bookingData.packageLabel, cy);
       cy -= 16;
-      drawProgRow('Batch / Schedule', bookingData.isOnline ? 'Starts Immediately Upon Onboarding' : `${bookingData.month} ${bookingData.day === '1' ? '1st' : '15th'}`, cy);
+      // [NEW/UPDATED] Accurately render custom date (Single Premium: Join Any Date) or 1st/15th batch (Double Sharing)
+      drawProgRow('Batch / Schedule', bookingData.isOnline ? 'Starts Immediately Upon Onboarding' : joiningDateStr, cy);
       cy -= 16;
-      drawProgRow('Location / Mode', bookingData.isOnline ? 'Online (Home Coaching & Weekly Check-ins)' : 'In-Person Camp, Shimla (Pincode 171219)', cy);
+      drawProgRow('Location / Mode', bookingData.isOnline ? 'Online (Home Coaching & Weekly Check-ins)' : 'Fat2Fit Villa Camp, Shimla (Pincode 171219)', cy);
 
       // Fee Details Table
       cy = height - 470;
@@ -335,7 +338,7 @@ serve(async (req) => {
               <p style="margin: 4px 0;"><strong>Age:</strong> ${bookingData.age} years | <strong>Weight:</strong> ${bookingData.weight || 'N/A'} | <strong>Height:</strong> ${bookingData.height || 'N/A'}</p>
               <p style="margin: 4px 0;"><strong>Goal:</strong> ${bookingData.goal || 'Weight Loss'}</p>
               <p style="margin: 4px 0;"><strong>Allergies / Diet:</strong> ${bookingData.allergies || 'None declared'}</p>
-              <p style="margin: 4px 0;"><strong>Batch:</strong> ${bookingData.isOnline ? 'Immediate Online Access' : `${bookingData.month} ${bookingData.day}`}</p>
+              <p style="margin: 4px 0;"><strong>Batch / Joining Date:</strong> ${bookingData.isOnline ? 'Immediate Online Access' : joiningDateStr}</p>
               <p style="margin: 4px 0;"><strong>Amount Paid:</strong> ₹${bookingData.advance} ${bookingData.balance > 0 ? '(50% Advance)' : '(100% Full Payment)'}</p>
               ${bookingData.balance > 0 ? `<p style="margin: 4px 0;"><strong>Remaining Balance:</strong> ₹${bookingData.balance} (due upon arrival)</p>` : '<p style="margin: 4px 0;"><strong>Remaining Balance:</strong> ₹0 (Paid in Full)</p>'}
             </div>
@@ -366,7 +369,7 @@ serve(async (req) => {
               <li><strong>Diet / Allergies:</strong> ${bookingData.allergies}</li>
               <li><strong>Medical / Health Notes:</strong> ${bookingData.additional}</li>
               <li><strong>Package:</strong> ${bookingData.packageLabel}</li>
-              <li><strong>Batch / Schedule:</strong> ${bookingData.month} ${bookingData.day}</li>
+              <li><strong>Batch / Schedule:</strong> ${joiningDateStr}</li>
               <li><strong>Amount Paid:</strong> ₹${bookingData.advance} ${bookingData.balance > 0 ? '(50% Advance)' : '(100% Full Payment)'}</li>
               <li><strong>Balance Due:</strong> ${bookingData.balance > 0 ? `₹${bookingData.balance} (due upon arrival)` : '₹0 (Paid in Full)'}</li>
               <li><strong>Razorpay Payment ID:</strong> ${razorpay_payment_id}</li>
