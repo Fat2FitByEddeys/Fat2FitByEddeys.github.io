@@ -15,20 +15,25 @@ const F2FAnalytics = {
   getPackageMeta(packageKey) {
     const PACKAGES = window.PACKAGES || {};
     const pkg = PACKAGES[packageKey];
-    // [NEW/UPDATED] Fallback package prices matching verified brochure pricing
+    // [NEW/UPDATED] Fallback package prices matching Fat2Fit Villa Upgraded Prices
+    // Note: Hostel, Resort & old Cozy Villa options are commented out per client request.
     const fallbackPrices = {
+      /* [COMMENTED OUT PER CLIENT REQUEST]
       hostel4: 70000,
       hostel1: 90000,
       villacozy: 121000,
-      villapremium: 141000,
       resortsingle: 235000,
       hostel15d_shared: 35000,
       hostel15d_private: 45000,
-      hostel15d: 35000, // Alias
+      hostel15d: 35000,
       villa15d_cozy: 60500,
-      villa15d_premium: 70500,
-      villa15d: 60500, // Alias
       resort15d: 117500,
+      */
+      villadouble30d: 67797,
+      villadouble15d: 42373,
+      villa15d: 42373, // Alias
+      villapremium: 101695,
+      villa15d_premium: 59322,
       online3m: 9999,
       founderPt: 80000,
     };
@@ -37,7 +42,7 @@ const F2FAnalytics = {
       name: pkg ? pkg.label : packageKey || "Fat2Fit Program",
       value: pkg ? pkg.base : fallbackPrices[packageKey] || 0,
       durationDays: pkg && pkg.durationDays ? pkg.durationDays : 30,
-      category: pkg && pkg.type === "online" ? "Online Pass" : "Shimla Retreat Camp",
+      category: pkg && pkg.type === "online" ? "Online Pass" : "Shimla Villa Camp",
     };
   },
 };
@@ -82,6 +87,22 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  /* [NEW] VILLA CARD THUMBNAIL GALLERY SWITCHER */
+  document.querySelectorAll(".villa-thumb-strip img").forEach((thumb) => {
+    thumb.addEventListener("click", function () {
+      const strip = this.closest(".villa-thumb-strip");
+      if (!strip) return;
+      const targetId = strip.getAttribute("data-target-main");
+      const mainImg = document.getElementById(targetId);
+      if (mainImg) {
+        mainImg.src = this.getAttribute("src");
+        mainImg.alt = this.getAttribute("alt") || "Fat2Fit Villa room";
+      }
+      strip.querySelectorAll("img").forEach((t) => t.classList.remove("active-thumb"));
+      this.classList.add("active-thumb");
+    });
+  });
+
   /* PROGRAM DETAILS MODAL */
   const modal = document.getElementById("programModal");
   const closeBtn = document.querySelector(".close-program");
@@ -91,73 +112,56 @@ document.addEventListener("DOMContentLoaded", () => {
   const programRegisterBtn = document.getElementById("programRegisterBtn");
 
   const programData = {
-    "hostel-program": {
-      packageKey: "hostel4",
-      title: "Fat2Fit Hostel — 30-Day & 15-Day Camp",
+    /* ========================================================================
+     * [COMMENTED OUT PER CLIENT REQUEST] HOSTEL & RESORT MODAL DETAILS
+     * Uncomment if Hostel or Resort tiers are re-enabled.
+     *
+     * "hostel-program": { packageKey: "hostel4", title: "Fat2Fit Hostel", ... },
+     * "resort-program": { packageKey: "resortsingle", title: "Fat2Fit Resorts", ... },
+     * ======================================================================== */
+
+    // [NEW] VILLA — DOUBLE SHARING MODAL DETAILS & UPLOADED ROOM PHOTOS
+    "villa-double-program": {
+      packageKey: "villadouble30d",
+      title: "Fat2Fit Villa — Double Sharing (30-Day & 15-Day)",
       images: [
-        { src: "assets/hostel-1.jpeg" },
-        { src: "assets/hostel-2.jpeg" },
-        { src: "assets/hostel-3.jpeg" },
+        { src: "assets/vila/double-sharing-1.jpg" },
+        { src: "assets/vila/double-sharing-2.jpg" },
+        { src: "assets/vila/double-sharing-3.jpg" },
+        { src: "assets/vila/double-sharing-4.jpg" },
       ],
       html: `
         <h3>This Is Not A Holiday. This Is A Weight Loss Reset.</h3>
         <p>
-          A structured fitness bootcamp in the scenic hills of Shimla at an
-          accessible price — built for budget-conscious individuals, college
-          and school groups, and solo travelers who want a real, economical
-          camp experience. No-frills accommodation, a minimalist approach,
-          and a focus purely on the fitness program: community, group
-          challenges, and physical transformation.
+          An effective, community-driven residential weight-loss retreat inside
+          our scenic Shimla Villa — featuring twin-bed Double Sharing rooms,
+          structured group workouts of 12 participants, and clean vegetarian
+          weight-loss nutrition.
         </p>
 
-        <h3>Who It's For &amp; Why Choose It</h3>
+        <h3>Key Program Highlights</h3>
         <ul>
-          <li><strong>Who It's For:</strong> Budget-conscious individuals, groups, solo travelers seeking an economical experience.</li>
-          <li><strong>Why Choose It:</strong> A structured fitness boot camp in Shimla at an accessible price.</li>
-          <li><strong>Stay:</strong> Double Sharing or Single Private room options.</li>
-          <li><strong>Experience:</strong> Budget-focused, camp-oriented.</li>
-          <li><strong>Training:</strong> Large Group Sessions (Group Size: 20 People).</li>
-          <li><strong>Coaching:</strong> All workouts led by Junior Coaches.</li>
+          <li><strong>Workouts:</strong> Group Workout of <strong>12 People</strong> (Morning Walk 7:00 AM &middot; Main Workout 4:00 PM)</li>
+          <li><strong>Nutrition:</strong> <strong>Basic Nutrition for Weight-Loss</strong> (Vegetarian meals included: Breakfast 9:30 AM &middot; Dinner 7:30 PM)</li>
+          <li><strong>Accommodation:</strong> <strong>Double Sharing Room</strong> with twin beds, attached modern washroom, wardrobe &amp; TV</li>
+          <li><strong>Joining Dates:</strong> Fixed batches on the <strong>1st or 15th of each month</strong></li>
+          <li><strong>Schedule:</strong> 6 days training &middot; <strong>Sunday Off</strong> for rest and recovery</li>
         </ul>
 
-        <h3>Room, Duration &amp; Batch</h3>
-        <ul>
-          <li>Available in <strong>30-Day</strong> and <strong>15-Day</strong> camp durations</li>
-          <li>Double Sharing room or Single Private room options with attached washroom</li>
-          <li>Group size: 20 people, large group training sessions</li>
-          <li>Joining dates: 1st &amp; 15th of every month, all year round</li>
-        </ul>
-
-        <h3>What The Program Includes</h3>
-        <ul>
-          <li>Stay (Double Sharing or Single Private room)</li>
-          <li>Large group training: Boxing, Lifting, Resistance Training</li>
-          <li>Healthy, wholesome, balanced meals</li>
-          <li>Wi-Fi available &amp; attached washroom</li>
-          <li>24/7 supervision and accountability</li>
-        </ul>
-
-        <h3>Investment (+18% GST Extra)</h3>
+        <h3>Bootcamp Pricing Plans (Excl. GST &rarr; Incl. 18% GST)</h3>
         <div class="modal-price-box">
-          <p><strong>30 Days &middot; Dual Sharing:</strong> <span>₹70,000</span> <small>(+18% GST = ₹82,600 · 50% Advance)</small></p>
-          <p><strong>30 Days &middot; Private Room:</strong> <span>₹90,000</span> <small>(+18% GST = ₹1,06,200 · 50% Advance)</small></p>
+          <p><strong>30-Day Package &middot; Double Sharing:</strong> <span>₹67,797</span> <small>(<strong>₹80,000 incl. 18% GST</strong> &middot; 50% Advance: ₹40,000)</small></p>
           <hr style="border: 0; border-top: 1px dashed rgba(255,255,255,0.25); margin: 8px 0;" />
-          <p><strong>15 Days &middot; Double Sharing:</strong> <span>₹35,000</span> <small>(Final incl. 18% GST: <strong>₹41,300 Full Payment</strong>)</small></p>
-          <p><strong>15 Days &middot; Single Private Room:</strong> <span>₹45,000</span> <small>(Final incl. 18% GST: <strong>₹53,100 Full Payment</strong>)</small></p>
-          <small>Per person &middot; Attached washroom &middot; 15 Days: Full payment &middot; 30 Days: 50% advance</small>
+          <p><strong>15-Day Package &middot; Double Sharing:</strong> <span>₹42,373</span> <small>(<strong>₹50,000 incl. 18% GST</strong> &middot; 100% Full Payment)</small></p>
+          <small>Prices include stay, training, and meals &middot; Laundry &amp; heater charges extra &middot; 30 Days: 50% advance &middot; 15 Days: 100% full payment</small>
         </div>
-
-        <h3>Rules &amp; Discipline</h3>
-        <ul>
-          <li>No alcohol &middot; No smoking &middot; No non-veg food</li>
-          <li>No discounts &middot; No foul language &middot; No disrespect to anyone</li>
-        </ul>
       `,
     },
 
-    "villa-program": {
-      packageKey: "villacozy",
-      title: "Fat2Fit Villa — 30-Day & 15-Day Camp",
+    // [NEW/UPDATED] VILLA — SINGLE PREMIUM MODAL DETAILS
+    "villa-premium-program": {
+      packageKey: "villapremium",
+      title: "Fat2Fit Villa — Single Premium (30-Day & 15-Day)",
       images: [
         { src: "assets/vila/img1.jpeg" },
         { src: "assets/vila/img2.jpeg" },
@@ -170,116 +174,37 @@ document.addEventListener("DOMContentLoaded", () => {
       html: `
         <h3>This Is Not A Holiday. This Is A Weight Loss Reset.</h3>
         <p>
-          Optimal physical outcomes and intensive training without
-          compromising on living quality. Upscale, comfortable accommodation
-          in a premium villa, with personalized attention, advanced
-          amenities and curated healthy meals — built for executives,
-          professionals, and busy couples or friends who prioritize real
-          results alongside real comfort.
+          Our flagship, ultra-focused Villa transformation experience — combining a
+          <strong>Premium Private Big Room &amp; Washroom</strong> with an intimate workout
+          group of just <strong>4 people</strong>, fully <strong>customised meals</strong>,
+          customised injury/goal workout programming, and complete flexibility to
+          <strong>join any date</strong>.
         </p>
 
-        <h3>Who It's For &amp; Why Choose It</h3>
+        <h3>Difference &amp; Single Premium Privileges</h3>
         <ul>
-          <li><strong>Who It's For:</strong> Executives, professionals, busy couples, or friends prioritizing significant results and comfort.</li>
-          <li><strong>Why Choose It:</strong> Achieve optimal physical outcomes and intensive training without compromising on living quality.</li>
-          <li><strong>Stay:</strong> Private Room in a Premium Villa, with a cozy room option.</li>
-          <li><strong>Experience:</strong> Independent living, elevated comfort.</li>
-          <li><strong>Training:</strong> Semi-Private Sessions (Group Size: 10 People).</li>
-          <li><strong>Coaching:</strong> Sessions led by Head Coach (Program Designer).</li>
+          <li><strong>Workouts:</strong> Exclusive <strong>Group of 4 People</strong> in Workouts</li>
+          <li><strong>Customised Workout:</strong> Tailored to your <strong>Specific Goal or Health Issue</strong> if needed (orthopedic/rehab friendly)</li>
+          <li><strong>Accommodation:</strong> <strong>Premium Private Big Room &amp; Washroom</strong> with elevated mountain views &amp; privacy</li>
+          <li><strong>Nutrition:</strong> <strong>Customised Meals</strong> (Vegetarian nutrition tailored specifically for your goals &amp; health needs)</li>
+          <li><strong>Joining Date:</strong> <strong>Join ANY Date</strong> — pick your preferred start date with no waiting for monthly batches!</li>
+          <li><strong>Schedule:</strong> Morning Walk 7:00 AM &middot; Breakfast 9:30 AM &middot; Workout 4:00 PM &middot; Dinner 7:30 PM &middot; <strong>Sunday Off</strong></li>
         </ul>
 
-        <h3>Choose Your Room &amp; Duration</h3>
-        <ul>
-          <li>
-            <strong>Cozy Private Room:</strong> A compact private room without a view. Practical and comfortable for guests who spend most of their day in training and want privacy at an accessible price.
-          </li>
-          <li>
-            <strong>Premium Villa Room:</strong> A private room with a scenic view. Suited to guests who prefer a more relaxing, immersive setting for rest and recovery between sessions.
-          </li>
-        </ul>
-
-        <h3>What The Program Includes</h3>
-        <ul>
-          <li>Independent living in an upscale, private villa room</li>
-          <li>Semi-private training: Walks, Rehab, Boxing sessions, Lifting, Resistance, Functional, Compound movement training, Theraband training, German drills</li>
-          <li>Curated healthy meals &amp; advanced amenities</li>
-          <li>Attached washroom &amp; high-speed Wi-Fi</li>
-          <li>24/7 supervision &amp; accountability</li>
-        </ul>
-
-        <h3>Investment (+18% GST Extra)</h3>
+        <h3>Bootcamp Pricing Plans (Excl. GST &rarr; Incl. 18% GST)</h3>
         <div class="modal-price-box">
-          <p><strong>30 Days &middot; Cozy Private Room:</strong> <span>₹1,21,000</span> <small>(+18% GST = ₹1,42,780 · 50% Advance)</small></p>
-          <p><strong>30 Days &middot; Premium Villa Room:</strong> <span>₹1,41,000</span> <small>(+18% GST = ₹1,66,380 · 50% Advance)</small></p>
+          <p><strong>30-Day Package &middot; Single Premium:</strong> <span>₹1,01,695</span> <small>(<strong>₹1,20,000 incl. 18% GST</strong> &middot; 50% Advance: ₹60,000)</small></p>
           <hr style="border: 0; border-top: 1px dashed rgba(255,255,255,0.25); margin: 8px 0;" />
-          <p><strong>15 Days &middot; Cozy Private Room:</strong> <span>₹60,500</span> <small>(Final incl. 18% GST: <strong>₹71,390 Full Payment</strong>)</small></p>
-          <p><strong>15 Days &middot; Premium Villa Room:</strong> <span>₹70,500</span> <small>(Final incl. 18% GST: <strong>₹83,190 Full Payment</strong>)</small></p>
-          <small>Per person &middot; Attached washroom &middot; 15 Days: Full payment &middot; 30 Days: 50% advance</small>
-        </div>
-      `,
-    },
-
-    "resort-program": {
-      packageKey: "resortsingle",
-      title: "Fat2Fit Resorts — 30-Day & 15-Day Camp",
-      images: [
-        { src: "assets/premium-main.jpeg" },
-        { src: "assets/premiumbamboo.jpeg" },
-        { src: "assets/pre-1.jpeg" },
-        { src: "assets/pre-2.jpeg" },
-        { src: "assets/aerial-resort.jpeg" },
-      ],
-      html: `
-        <h3>This Is Not A Holiday. This Is A Weight Loss Reset.</h3>
-        <p>
-          Immerse yourself in total luxury and exclusive services. Live in
-          an expansive resort-style setting with high-end facilities,
-          personalized concierge, private training, sophisticated dining,
-          and a group of similar HNI clients — ultra-luxury combined with
-          expert fitness.
-        </p>
-
-        <h3>Who It's For &amp; Why Choose It</h3>
-        <ul>
-          <li><strong>Who It's For:</strong> High Net Worth Individuals (HNIs), luxury seekers, and those demanding an ultra-premium experience.</li>
-          <li><strong>Why Choose It:</strong> Immerse yourself in total luxury and exclusive services. Live in an expansive resort-style setting with personalized training.</li>
-          <li><strong>Stay:</strong> Individual Luxury Resort Cottage.</li>
-          <li><strong>Experience:</strong> Luxury, total comfort, scenic tranquility.</li>
-          <li><strong>Training:</strong> Precise, Small-Group Sessions (Group Size: 7 People).</li>
-          <li><strong>Coaching:</strong> Led directly by Head Coach (Program Designer).</li>
-        </ul>
-
-        <h3>Room, Duration &amp; Batch</h3>
-        <ul>
-          <li>Available in <strong>30-Day</strong> and <strong>15-Day</strong> camp durations</li>
-          <li>Individual luxury resort cottage, attached washroom</li>
-          <li>Group size: 7 people, precise small-group training sessions</li>
-          <li>Joining dates: 1st &amp; 15th of every month, all year round</li>
-        </ul>
-
-        <h3>What The Program Includes</h3>
-        <ul>
-          <li>Stay in a scenic, luxury individual resort cottage</li>
-          <li>Precise, small-group training: Walks, Rehab, Boxing sessions, Lifting, Resistance, Functional, Compound movement training, Theraband training</li>
-          <li>Sophisticated, specially curated dining</li>
-          <li>Personalized concierge &amp; luxury facilities</li>
-          <li>Attached washroom &amp; 24/7 supervision</li>
-        </ul>
-
-        <h3>Investment (+18% GST Extra)</h3>
-        <div class="modal-price-box">
-          <p><strong>30 Days &middot; Individual Resort Cottage:</strong> <span>₹2,35,000</span> <small>(+18% GST = ₹2,77,300 · 50% Advance)</small></p>
-          <hr style="border: 0; border-top: 1px dashed rgba(255,255,255,0.25); margin: 8px 0;" />
-          <p><strong>15 Days &middot; Individual Resort Cottage:</strong> <span>₹1,17,500</span> <small>(Final incl. 18% GST: <strong>₹1,38,650 Full Payment</strong>)</small></p>
-          <small>Per person &middot; Attached washroom &middot; 15 Days: Full payment &middot; 30 Days: 50% advance</small>
+          <p><strong>15-Day Package &middot; Single Premium:</strong> <span>₹59,322</span> <small>(<strong>₹70,000 incl. 18% GST</strong> &middot; 100% Full Payment)</small></p>
+          <small>Prices include stay, training, and meals &middot; Laundry &amp; heater charges extra &middot; 30 Days: 50% advance &middot; 15 Days: 100% full payment</small>
         </div>
       `,
     },
   };
 
-  // Backwards-compatible aliases
-  programData["resort-double-program"] = programData["villa-program"];
-  programData["resort-single-program"] = programData["resort-program"];
+  // Backwards-compatible aliases pointing to active Villa tiers
+  programData["villa-program"] = programData["villa-premium-program"];
+  programData["resort-double-program"] = programData["villa-double-program"];
 
   document.querySelectorAll(".view-room-btn").forEach((btn) => {
     btn.addEventListener("click", function () {
@@ -301,7 +226,7 @@ document.addEventListener("DOMContentLoaded", () => {
       details.innerHTML = data.html;
 
       if (programRegisterBtn) {
-        programRegisterBtn.dataset.registerPackage = data.packageKey || "hostel4";
+        programRegisterBtn.dataset.registerPackage = data.packageKey || "villadouble30d";
       }
 
       // Track ViewContent when user views full details of a camp tier
@@ -322,7 +247,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (programRegisterBtn) {
     programRegisterBtn.addEventListener("click", () => {
       if (modal) modal.classList.remove("show");
-      const pkg = programRegisterBtn.dataset.registerPackage || "hostel4";
+      const pkg = programRegisterBtn.dataset.registerPackage || "villadouble30d";
       if (typeof window.openRegModal === "function") {
         window.openRegModal(pkg);
       }
@@ -617,6 +542,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const packageSelect = document.getElementById("regPackage");
   const monthSelect = document.getElementById("regMonth");
   const campDatesRow = document.getElementById("campDatesRow");
+  const customDateRow = document.getElementById("customDateRow");
+  const customDateInput = document.getElementById("regCustomDate");
   const regSummary = document.getElementById("regSummary");
   const regPayBtn = document.getElementById("regPayBtn");
   const regLoadingNote = document.getElementById("regLoadingNote");
@@ -627,6 +554,28 @@ document.addEventListener("DOMContentLoaded", () => {
   const regNewBookingBtn = document.getElementById("regNewBookingBtn");
 
   populateMonths(monthSelect);
+
+  // [NEW] Set minimum selectable date (tomorrow) for Single Premium "Join Any Date"
+  function setCustomDateMin() {
+    if (!customDateInput) return;
+    const now = new Date();
+    const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    const yyyy = tomorrow.getFullYear();
+    const mm = String(tomorrow.getMonth() + 1).padStart(2, "0");
+    const dd = String(tomorrow.getDate()).padStart(2, "0");
+    const minStr = `${yyyy}-${mm}-${dd}`;
+    customDateInput.min = minStr;
+    if (!customDateInput.value || customDateInput.value < minStr) {
+      customDateInput.value = minStr;
+    }
+  }
+
+  function formatCustomDate(yyyyMmDd) {
+    if (!yyyyMmDd) return "";
+    const [y, m, d] = yyyyMmDd.split("-").map((v) => parseInt(v, 10));
+    if (!y || !m || !d) return yyyyMmDd;
+    return `${d} ${MONTH_NAMES[m - 1]} ${y}`;
+  }
 
   function updateBatchDayOptions() {
     if (!monthSelect) return;
@@ -712,15 +661,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let currentBooking = null;
 
+  // [NEW/UPDATED] Switch date picker UI based on package:
+  // - Online Pass: hide date selectors
+  // - Single Premium (joiningType === "any"): show custom calendar input ("Join Any Date")
+  // - Double Sharing (joiningType === "fixed"): show 1st / 15th batch selector
   function handlePackageChange() {
     const pkg = PACKAGES[packageSelect.value];
-    if (campDatesRow) {
-      if (pkg && pkg.type === "online") {
-        campDatesRow.style.display = "none";
-      } else {
-        campDatesRow.style.display = "grid";
-        updateBatchDayOptions();
-      }
+    if (pkg && pkg.type === "online") {
+      if (campDatesRow) campDatesRow.style.display = "none";
+      if (customDateRow) customDateRow.style.display = "none";
+    } else if (pkg && pkg.joiningType === "any") {
+      if (campDatesRow) campDatesRow.style.display = "none";
+      if (customDateRow) customDateRow.style.display = "block";
+      setCustomDateMin();
+    } else {
+      if (campDatesRow) campDatesRow.style.display = "grid";
+      if (customDateRow) customDateRow.style.display = "none";
+      updateBatchDayOptions();
     }
   }
 
@@ -749,6 +706,7 @@ document.addEventListener("DOMContentLoaded", () => {
     formError.textContent = "";
     resetPayBtn();
     populateMonths(monthSelect);
+    setCustomDateMin();
 
     if (packageKey && PACKAGES[packageKey]) {
       packageSelect.value = packageKey;
@@ -759,7 +717,7 @@ document.addEventListener("DOMContentLoaded", () => {
     regModal.classList.add("show");
 
     // Track AddToCart when user opens registration modal for a specific package
-    const selectedKey = packageSelect ? packageSelect.value : packageKey || "hostel4";
+    const selectedKey = packageSelect ? packageSelect.value : packageKey || "villadouble30d";
     const meta = F2FAnalytics.getPackageMeta(selectedKey);
     F2FAnalytics.track("AddToCart", {
       content_name: meta.name,
@@ -833,32 +791,55 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let month = "Immediate Activation";
     let day = "Immediate";
+    let scheduleDisplay = "Starts Immediately after onboarding";
 
     if (pkg.type === "camp") {
-      month = monthSelect ? monthSelect.value : "";
-      const dayInput = form.querySelector('input[name="regDay"]:checked');
-      if (!month || !dayInput || dayInput.disabled) {
-        formError.textContent =
-          "The selected batch date has already passed. Please select an upcoming batch date.";
-        return;
-      }
-      day = dayInput.value;
+      const now = new Date();
+      const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 
-      // Strictly block any previous month or past batch date
-      const parts = month.split(" ");
-      if (parts.length >= 2) {
-        const mIdx = MONTH_NAMES.indexOf(parts[0]);
-        const yr = parseInt(parts[1], 10);
-        const dayNum = parseInt(day, 10);
-        const batchDate = new Date(yr, mIdx, dayNum);
-        const now = new Date();
-        const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-
-        if (mIdx < 0 || isNaN(yr) || batchDate <= todayStart) {
-          formError.textContent =
-            "Bookings for past dates or previous months are not allowed. Please select an upcoming joining batch.";
+      if (pkg.joiningType === "any") {
+        // [NEW] Single Premium Flexible Joining Date Validation
+        const rawDate = customDateInput ? customDateInput.value : "";
+        if (!rawDate) {
+          formError.textContent = "Please select your preferred joining date.";
           return;
         }
+        const [y, m, d] = rawDate.split("-").map((v) => parseInt(v, 10));
+        const chosenDate = new Date(y, m - 1, d);
+        if (isNaN(chosenDate.getTime()) || chosenDate <= todayStart) {
+          formError.textContent = "Please choose an upcoming future date for joining.";
+          return;
+        }
+        const formatted = formatCustomDate(rawDate);
+        month = `${MONTH_NAMES[m - 1]} ${y}`;
+        day = `${d}`;
+        scheduleDisplay = `${formatted} (Join Any Date)`;
+      } else {
+        // Double Sharing Fixed Batch Date (1st or 15th of Each Month)
+        month = monthSelect ? monthSelect.value : "";
+        const dayInput = form.querySelector('input[name="regDay"]:checked');
+        if (!month || !dayInput || dayInput.disabled) {
+          formError.textContent =
+            "The selected batch date has already passed. Please select an upcoming batch date.";
+          return;
+        }
+        day = dayInput.value;
+
+        // Strictly block any previous month or past batch date
+        const parts = month.split(" ");
+        if (parts.length >= 2) {
+          const mIdx = MONTH_NAMES.indexOf(parts[0]);
+          const yr = parseInt(parts[1], 10);
+          const dayNum = parseInt(day, 10);
+          const batchDate = new Date(yr, mIdx, dayNum);
+
+          if (mIdx < 0 || isNaN(yr) || batchDate <= todayStart) {
+            formError.textContent =
+              "Bookings for past dates or previous months are not allowed. Please select an upcoming joining batch.";
+            return;
+          }
+        }
+        scheduleDisplay = `${month}, ${day === "1" ? "1st" : "15th"}`;
       }
     }
 
@@ -867,12 +848,12 @@ document.addEventListener("DOMContentLoaded", () => {
     let advance = pkg.base;
     let balance = 0;
 
-    // [NEW/UPDATED] Pricing & Advance Payment Separation:
+    // [NEW/UPDATED] Pricing & Advance Payment Separation (Fat2Fit Villa Upgraded Prices):
     // 1. Online Transformation Pass (online3m): One-time all-inclusive fee (No separate GST, 100% full payment)
-    // 2. 15-Day Camp Programs (hostel15d, villa15d, resort15d): Base + 18% GST, Requires 100% FULL PAYMENT
+    // 2. 15-Day Villa Camp (villadouble15d, villa15d_premium): Base + 18% GST, Requires 100% FULL PAYMENT
     //    upon registration (Advance = Total, Remaining Balance Due on Arrival = 0).
-    // 3. 30-Day Camp Programs (hostel4, hostel1, villacozy, villapremium, resortsingle): Base + 18% GST,
-    //    Requires 50% Advance now, with the remaining 50% balance due upon arrival at Shimla retreat.
+    // 3. 30-Day Villa Camp (villadouble30d, villapremium): Base + 18% GST,
+    //    Requires 50% Advance now, with the remaining 50% balance due upon arrival at Fat2Fit Villa, Shimla.
     const isOnlineProgram = pkg.type === "online";
     const is15DayCamp = pkg.durationDays === 15 || (pkg.type === "camp" && pkg.isFullPayment);
 
@@ -883,15 +864,15 @@ document.addEventListener("DOMContentLoaded", () => {
       advance = pkg.base;
       balance = 0;
     } else if (is15DayCamp) {
-      // 15-Day In-Person Camp: 100% Full Payment upon registration
-      gst = Math.round(pkg.base * 0.18);
-      total = pkg.finalPrice ? pkg.finalPrice : pkg.base + gst;
+      // 15-Day Villa Camp: 100% Full Payment upon registration (exact GST-inclusive finalPrice)
+      total = pkg.finalPrice ? pkg.finalPrice : pkg.base + Math.round(pkg.base * 0.18);
+      gst = total - pkg.base;
       advance = total; // 100% full payment required for 15-day camp
       balance = 0;     // Balance due on arrival is ₹0
     } else {
-      // 30-Day In-Person Camp: 50% advance now & 50% on arrival
-      gst = Math.round(pkg.base * 0.18);
-      total = pkg.base + gst;
+      // 30-Day Villa Camp: 50% advance now & 50% on arrival (exact GST-inclusive finalPrice)
+      total = pkg.finalPrice ? pkg.finalPrice : pkg.base + Math.round(pkg.base * 0.18);
+      gst = total - pkg.base;
       advance = Math.round(total / 2);
       balance = total - advance;
     }
@@ -911,8 +892,10 @@ document.addEventListener("DOMContentLoaded", () => {
       packageLabel: pkg.label,
       durationDays: pkg.durationDays || (isOnlineProgram ? 90 : 30),
       isOnline: isOnlineProgram,
+      joiningType: pkg.joiningType || "fixed",
       month,
       day,
+      scheduleDisplay,
       base: pkg.base,
       gst,
       total,
@@ -940,11 +923,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   function renderSummary(b) {
-    const durationText = b.isOnline ? "3 Months (90 Days)" : `${b.durationDays} Days In-Person Camp`;
-    // Label depending on package:
-    // Online Pass -> Full Payment
-    // 15-Day Camp -> 100% Full Payment
-    // 30-Day Camp -> 50% Advance
+    const durationText = b.isOnline ? "3 Months (90 Days)" : `${b.durationDays} Days Villa Camp`;
     const payNowLabel = b.isOnline
       ? "Full Payment"
       : b.durationDays === 15
@@ -966,7 +945,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <h5>Selected Program &amp; Batch</h5>
         <div class="reg-summary-row"><span>Program</span><span><strong>${escapeHtml(b.packageLabel)}</strong></span></div>
         <div class="reg-summary-row"><span>Duration</span><span>${escapeHtml(durationText)}</span></div>
-        <div class="reg-summary-row"><span>Joining Batch</span><span>${b.isOnline ? "Starts Immediately after onboarding" : `${escapeHtml(b.month)}, ${b.day === "1" ? "1st" : "15th"}`}</span></div>
+        <div class="reg-summary-row"><span>Joining Date</span><span>${escapeHtml(b.scheduleDisplay || (b.isOnline ? "Starts Immediately after onboarding" : `${b.month}, ${b.day === "1" ? "1st" : "15th"}`))}</span></div>
       </div>
 
       <div class="reg-summary-section">
@@ -1208,8 +1187,8 @@ document.addEventListener("DOMContentLoaded", () => {
           <h4>Program Details</h4>
           <div class="invoice-row"><span>Program</span><span><strong>${escapeHtml(b.packageLabel)}</strong></span></div>
           <div class="invoice-row"><span>Duration</span><span>${escapeHtml(durationText)}</span></div>
-          <div class="invoice-row"><span>Schedule</span><span>${b.isOnline ? "Starts Immediately upon onboarding" : `${escapeHtml(b.month)}, ${b.day === "1" ? "1st" : "15th"}`}</span></div>
-          <div class="invoice-row"><span>Location</span><span>${b.isOnline ? "Online (Home Transformation)" : "Retreat Camp, Shimla (Pincode 171219)"}</span></div>
+          <div class="invoice-row"><span>Schedule</span><span>${escapeHtml(b.scheduleDisplay || (b.isOnline ? "Starts Immediately upon onboarding" : `${b.month}, ${b.day === "1" ? "1st" : "15th"}`))}</span></div>
+          <div class="invoice-row"><span>Location</span><span>${b.isOnline ? "Online (Home Transformation)" : "Fat2Fit Villa, Shimla (Pincode 171219)"}</span></div>
           <div class="invoice-row"><span>Payment Status</span><span><strong>${paid ? "PAID" : "PENDING"}</strong></span></div>
         </div>
       </div>
@@ -1247,7 +1226,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       <div class="invoice-footer">
         <p><strong>Next Steps:</strong> ${b.isOnline ? "Look out for your onboarding message on WhatsApp and Week 1 guide over email." : "We'll be in touch regarding travel instructions and camp arrival protocols."}</p>
-        <p>+91 9873420987 &middot; ${BUSINESS_EMAIL} &middot; Retreat, Shimla &middot; www.fat2fit.in</p>
+        <p>+91 9873420987 &middot; ${BUSINESS_EMAIL} &middot; Fat2Fit Villa, Shimla &middot; www.fat2fit.in</p>
         <p>GSTIN: 07FJKPS7637P1Z1 &middot; Aditya Sharma, trading as Eddey's</p>
       </div>
     `;
@@ -1265,7 +1244,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function buildWhatsappCopyLink(b) {
-    // [NEW/UPDATED] Clarify Full Payment vs 50% Advance in WhatsApp copy text
+    // [NEW/UPDATED] Clarify Full Payment vs 50% Advance and custom vs fixed joining date in WhatsApp copy text
+    const scheduleStr = b.scheduleDisplay || (b.isOnline ? "Immediate Online Start" : `${b.month}, ${b.day === "1" ? "1st" : "15th"}`);
     const lines = [
       "New Fat2Fit Registration & Payment",
       `Booking ID: ${b.bookingId}`,
@@ -1280,8 +1260,8 @@ document.addEventListener("DOMContentLoaded", () => {
       `Allergies/Diet: ${b.allergies}`,
       `Medical History: ${b.additional}`,
       `Program: ${b.packageLabel}`,
-      `Duration: ${b.isOnline ? "3 Months Online" : `${b.durationDays} Days Camp`}`,
-      `Schedule: ${b.isOnline ? "Immediate Online Start" : `${b.month}, ${b.day === "1" ? "1st" : "15th"}`}`,
+      `Duration: ${b.isOnline ? "3 Months Online" : `${b.durationDays} Days Villa Camp`}`,
+      `Joining Date: ${scheduleStr}`,
       `Base Fee: ${formatINR(b.base)}`,
       b.gst > 0 ? `GST (18%): ${formatINR(b.gst)}` : null,
       `Total Fee: ${formatINR(b.total)}`,

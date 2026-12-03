@@ -1,27 +1,37 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts"
 
-const PACKAGES: Record<string, { label: string; base: number; durationDays?: number; type?: string; isFullPayment?: boolean }> = {
-  // 30-Day In-Person Camp Packages (Shimla)
-  hostel4: { label: "Fat2Fit Hostel — Dual Sharing (30 Days)", base: 70000, durationDays: 30, type: "camp" },
-  hostel1: { label: "Fat2Fit Hostel — Private Room (30 Days)", base: 90000, durationDays: 30, type: "camp" },
-  villacozy: { label: "Fat2Fit Villa — Cozy Private Room (30 Days)", base: 121000, durationDays: 30, type: "camp" },
-  villapremium: { label: "Fat2Fit Villa — Premium Room (30 Days)", base: 141000, durationDays: 30, type: "camp" },
-  resortsingle: { label: "Fat2Fit Resort — Individual Resort Cottage (30 Days)", base: 235000, durationDays: 30, type: "camp" },
+const PACKAGES: Record<string, { label: string; base: number; finalPrice?: number; durationDays?: number; type?: string; isFullPayment?: boolean }> = {
+  /* ========================================================================
+   * [COMMENTED OUT PER CLIENT REQUEST] HOSTEL, RESORT & OLD COZY VILLA OPTIONS
+   * Disabled on backend so payments for Hostel & Resort are blocked until re-enabled.
+   *
+   * hostel4: { label: "Fat2Fit Hostel — Dual Sharing (30 Days)", base: 70000, durationDays: 30, type: "camp" },
+   * hostel1: { label: "Fat2Fit Hostel — Private Room (30 Days)", base: 90000, durationDays: 30, type: "camp" },
+   * villacozy: { label: "Fat2Fit Villa — Cozy Private Room (30 Days)", base: 121000, durationDays: 30, type: "camp" },
+   * resortsingle: { label: "Fat2Fit Resort — Individual Resort Cottage (30 Days)", base: 235000, durationDays: 30, type: "camp" },
+   * hostel15d_shared: { label: "Fat2Fit Hostel — Double Sharing Room (15 Days)", base: 35000, durationDays: 15, type: "camp", isFullPayment: true },
+   * hostel15d_private: { label: "Fat2Fit Hostel — Single Private Room (15 Days)", base: 45000, durationDays: 15, type: "camp", isFullPayment: true },
+   * hostel15d: { label: "Fat2Fit Hostel — Double Sharing Room (15 Days)", base: 35000, durationDays: 15, type: "camp", isFullPayment: true },
+   * villa15d_cozy: { label: "Fat2Fit Villa — Cozy Private Room (15 Days)", base: 60500, durationDays: 15, type: "camp", isFullPayment: true },
+   * resort15d: { label: "Fat2Fit Resort — Individual Resort Cottage (15 Days)", base: 117500, durationDays: 15, type: "camp", isFullPayment: true },
+   * ======================================================================== */
 
   // ------------------------------------------------------------------------
-  // [NEW/UPDATED] 15-Day In-Person Camp Packages (Shimla)
-  // NOTE: 15-Day Camp requires 100% FULL PAYMENT upon registration.
-  // 50% advance is only available for 30-Day camp packages.
+  // [NEW/UPDATED] BOOTCAMP PRICING PLANS — VILLA DOUBLE SHARING (INCL. 18% GST)
+  // 30-Day: Base ₹67,797 + 18% GST = ₹80,000 (50% Advance: ₹40,000)
+  // 15-Day: Base ₹42,373 + 18% GST = ₹50,000 (100% Full Payment)
   // ------------------------------------------------------------------------
-  hostel15d_shared: { label: "Fat2Fit Hostel — Double Sharing Room (15 Days)", base: 35000, durationDays: 15, type: "camp", isFullPayment: true },
-  hostel15d_private: { label: "Fat2Fit Hostel — Single Private Room (15 Days)", base: 45000, durationDays: 15, type: "camp", isFullPayment: true },
-  hostel15d: { label: "Fat2Fit Hostel — Double Sharing Room (15 Days)", base: 35000, durationDays: 15, type: "camp", isFullPayment: true }, // Alias
+  villadouble30d: { label: "Fat2Fit Villa — Double Sharing (30 Days)", base: 67797, finalPrice: 80000, durationDays: 30, type: "camp" },
+  villadouble15d: { label: "Fat2Fit Villa — Double Sharing (15 Days)", base: 42373, finalPrice: 50000, durationDays: 15, type: "camp", isFullPayment: true },
+  villa15d: { label: "Fat2Fit Villa — Double Sharing (15 Days)", base: 42373, finalPrice: 50000, durationDays: 15, type: "camp", isFullPayment: true }, // Alias
 
-  villa15d_cozy: { label: "Fat2Fit Villa — Cozy Private Room (15 Days)", base: 60500, durationDays: 15, type: "camp", isFullPayment: true },
-  villa15d_premium: { label: "Fat2Fit Villa — Premium Villa Room (15 Days)", base: 70500, durationDays: 15, type: "camp", isFullPayment: true },
-  villa15d: { label: "Fat2Fit Villa — Cozy Private Room (15 Days)", base: 60500, durationDays: 15, type: "camp", isFullPayment: true }, // Alias
-
-  resort15d: { label: "Fat2Fit Resort — Individual Resort Cottage (15 Days)", base: 117500, durationDays: 15, type: "camp", isFullPayment: true },
+  // ------------------------------------------------------------------------
+  // [NEW/UPDATED] BOOTCAMP PRICING PLANS — VILLA SINGLE ACCOMMODATION / SINGLE PREMIUM (INCL. 18% GST)
+  // 30-Day: Base ₹1,01,695 + 18% GST = ₹1,20,000 (50% Advance: ₹60,000)
+  // 15-Day: Base ₹59,322  + 18% GST = ₹70,000   (100% Full Payment)
+  // ------------------------------------------------------------------------
+  villapremium: { label: "Fat2Fit Villa — Single Premium (30 Days)", base: 101695, finalPrice: 120000, durationDays: 30, type: "camp" },
+  villa15d_premium: { label: "Fat2Fit Villa — Single Premium (15 Days)", base: 59322, finalPrice: 70000, durationDays: 15, type: "camp", isFullPayment: true },
 
   // Online Transformation Subscription
   online3m: { label: "Fat2Fit 3-Month Pass (Online Training & Diet)", base: 9999, durationDays: 90, type: "online", isFullPayment: true },
@@ -53,15 +63,13 @@ serve(async (req) => {
     if (pkg.type === 'online') {
       // Online Pass: One-time payment in full (no additional GST)
       advance = pkg.base;
-    } else if (pkg.durationDays === 15) {
-      // [NEW] 15-Day In-Person Camp: 100% Full Payment of (Base + 18% GST)
-      const gst = pkg.base * 0.18;
-      const total = pkg.base + gst;
-      advance = Math.round(total);
+    } else if (pkg.durationDays === 15 || pkg.isFullPayment) {
+      // [NEW/UPDATED] 15-Day Villa Camp: 100% Full Payment of exact GST-inclusive finalPrice
+      const total = pkg.finalPrice ? pkg.finalPrice : Math.round(pkg.base * 1.18);
+      advance = total;
     } else {
-      // 30-Day In-Person Camp: 50% advance on (Base + 18% GST), remaining 50% on arrival
-      const gst = pkg.base * 0.18;
-      const total = pkg.base + gst;
+      // [NEW/UPDATED] 30-Day Villa Camp: 50% advance on GST-inclusive finalPrice, remaining 50% on arrival
+      const total = pkg.finalPrice ? pkg.finalPrice : Math.round(pkg.base * 1.18);
       advance = Math.round(total / 2);
     }
 
