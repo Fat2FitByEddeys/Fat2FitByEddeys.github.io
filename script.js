@@ -518,7 +518,38 @@ const RAZORPAY_KEY_ID = "rzp_live_TorLuZvWLLSzRN";
 const BUSINESS_WHATSAPP = "919873420987";
 const BUSINESS_EMAIL = "info@fat2fit.in";
 
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const supabaseClient =
+  window.supabase && typeof window.supabase.createClient === "function"
+    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+    : null;
+
+let razorpayLoadPromise = null;
+function ensureRazorpayLoaded() {
+  if (typeof window.Razorpay === "function") {
+    return Promise.resolve();
+  }
+  if (razorpayLoadPromise) {
+    return razorpayLoadPromise;
+  }
+  razorpayLoadPromise = new Promise((resolve, reject) => {
+    const existing = document.querySelector('script[src*="checkout.razorpay.com/v1/checkout.js"]');
+    if (existing) {
+      existing.addEventListener("load", resolve, { once: true });
+      existing.addEventListener("error", () => reject(new Error("Failed to load Razorpay Checkout")), { once: true });
+      return;
+    }
+    const s = document.createElement("script");
+    s.src = "https://checkout.razorpay.com/v1/checkout.js";
+    s.async = true;
+    s.onload = resolve;
+    s.onerror = () => {
+      razorpayLoadPromise = null;
+      reject(new Error("Unable to load Razorpay Checkout. Please check your network connection."));
+    };
+    document.head.appendChild(s);
+  });
+  return razorpayLoadPromise;
+}
 
 const MONTH_NAMES = [
   "January", "February", "March", "April", "May", "June",
@@ -778,6 +809,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function openRegModal(packageKey) {
+    ensureRazorpayLoaded().catch(() => {});
     currentBooking = null;
     form.reset();
     formError.textContent = "";
@@ -1083,6 +1115,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     try {
+      if (!supabaseClient) {
+        throw new Error("Payment service is still initializing. Please refresh and try again.");
+      }
+      await ensureRazorpayLoaded();
+
       // 1. Create Razorpay order on backend
       const { data: orderData, error: orderError } = await supabaseClient.functions.invoke(
         "create-order",
