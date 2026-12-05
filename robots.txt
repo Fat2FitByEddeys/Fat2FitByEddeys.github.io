@@ -1,0 +1,53 @@
+# Fat2Fit by Eddey's — Robots & AI Search Crawler Directives
+# Official Site: https://fat2fitbyeddeys.com/
+
+User-agent: Googlebot
+Allow: /
+Disallow: /adminlogin.html
+Disallow: /adminlogin/
+Disallow: /supabase/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /adminlogin.html
+Disallow: /adminlogin/
+Disallow: /supabase/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /adminlogin.html
+Disallow: /adminlogin/
+Disallow: /supabase/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /adminlogin.html
+Disallow: /adminlogin/
+Disallow: /supabase/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /adminlogin.html
+Disallow: /adminlogin/
+Disallow: /supabase/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /adminlogin.html
+Disallow: /adminlogin/
+Disallow: /supabase/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /adminlogin.html
+Disallow: /adminlogin/
+Disallow: /supabase/
+
+User-agent: *
+Allow: /
+Disallow: /adminlogin.html
+Disallow: /adminlogin/
+Disallow: /supabase/
+Disallow: /404.html
+
+Sitemap: https://fat2fitbyeddeys.com/sitemap.xml

@@ -136,8 +136,8 @@ serve(async (req) => {
 
       // Header Texts
       page.drawText('FAT2FIT', { x: 135, y: height - 55, size: 36, font: boldFont, color: primaryColor });
-      page.drawText('WEIGHT LOSS & DETOX RETREAT & ONLINE ACADEMY', { x: 135, y: height - 75, size: 10, font: boldFont, color: darkColor });
-      page.drawText('RETREAT, SHIMLA  |  ONLINE PASS', { x: 135, y: height - 90, size: 10, font, color: darkColor });
+      page.drawText('WEIGHT LOSS & DETOX RETREAT CAMP', { x: 135, y: height - 75, size: 10, font: boldFont, color: darkColor });
+      page.drawText('HIM VALLEY RETREAT, SHIMLA (PINCODE 171219)', { x: 135, y: height - 90, size: 10, font, color: darkColor });
 
       // Mountain Graphic (right side)
       page.drawLine({ start: { x: 440, y: height - 60 }, end: { x: 450, y: height - 35 }, thickness: 1, color: darkColor });
@@ -220,10 +220,13 @@ serve(async (req) => {
 
       drawProgRow('Program Package', bookingData.packageLabel, cy);
       cy -= 16;
-      // [NEW/UPDATED] Accurately render custom date (Single Premium: Join Any Date) or 1st/15th batch (Double Sharing)
+      // [NEW/UPDATED] Accurately render custom date (Single Premium) or fixed batch + Hostel vs Villa location
+      const campLocationStr = String(bookingData.packageKey || bookingData.packageLabel || '').toLowerCase().includes('hostel')
+        ? 'Fat2Fit Hostel Camp, Shimla (Pincode 171219)'
+        : 'Fat2Fit Villa Camp, Shimla (Pincode 171219)';
       drawProgRow('Batch / Schedule', bookingData.isOnline ? 'Starts Immediately Upon Onboarding' : joiningDateStr, cy);
       cy -= 16;
-      drawProgRow('Location / Mode', bookingData.isOnline ? 'Online (Home Coaching & Weekly Check-ins)' : 'Fat2Fit Villa Camp, Shimla (Pincode 171219)', cy);
+      drawProgRow('Location / Mode', bookingData.isOnline ? 'Online (Home Coaching & Weekly Check-ins)' : campLocationStr, cy);
 
       // Fee Details Table
       cy = height - 470;
@@ -309,7 +312,7 @@ serve(async (req) => {
 
       // Footer
       page.drawRectangle({ x: 0, y: 0, width, height: 35, color: primaryColor });
-      page.drawText('FAT2FIT  |  RETREAT, SHIMLA & ONLINE  |  www.fat2fit.in', { x: 30, y: 13, size: 9, font: boldFont, color: rgb(1, 1, 1) });
+      page.drawText('FAT2FIT BY EDDEYS  |  SHIMLA (171219)  |  fat2fitbyeddeys.com', { x: 30, y: 13, size: 9, font: boldFont, color: rgb(1, 1, 1) });
       page.drawText('Thank You!', { x: 490, y: 13, size: 13, font: boldFont, color: rgb(1, 1, 1) });
 
       pdfBase64 = await pdfDoc.saveAsBase64();
