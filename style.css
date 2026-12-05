@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@300;400;600;700&display=swap');
+/* Fonts loaded via preconnect + link in index.html to avoid blocking CSSOM */
 
 * {
   margin: 0;
@@ -175,10 +175,27 @@ summary:focus-visible {
 .hero {
   position: relative;
   min-height: 100vh;
-  background: url("assets/image.png") center/cover no-repeat;
+  background: url("assets/hero-bg.jpg") center/cover no-repeat;
+  background-image: image-set(
+    url("assets/hero-bg.webp") type("image/webp"),
+    url("assets/hero-bg.jpg") type("image/jpeg")
+  );
   display: flex;
   align-items: center;
   padding: 120px 80px 80px;
+}
+
+#founder-pt,
+#routine,
+#location,
+#terms,
+#faq,
+#testimonials,
+#coach,
+#about,
+.instagram-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 620px;
 }
 
 .hero::before {
@@ -709,30 +726,6 @@ summary:focus-visible {
   color: #fff;
 }
 
-.brochure-download {
-  text-align: center;
-  padding: 45px 20px;
-  background: #000;
-}
-
-.download-brochure-btn {
-  display: inline-flex;
-  background: #2c7a3f;
-  color: #fff;
-  padding: 16px 40px;
-  border-radius: 8px;
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 18px;
-  transition: 0.3s;
-  border: 2px solid #2c7a3f;
-}
-
-.download-brochure-btn:hover {
-  background: transparent;
-  color: #2c7a3f;
-}
-
 .paid-extras-note {
   max-width: 900px;
   margin: 50px auto 0;
@@ -942,292 +935,6 @@ summary:focus-visible {
   font-size: 13px;
   color: #888;
   margin-top: 12px;
-}
-
-/* ===== 3-MONTH ONLINE PASS SECTION ===== */
-
-.online-pass-section {
-  padding: 120px 20px;
-  background: #000;
-}
-
-.pass-sub {
-  max-width: 720px;
-  margin: 10px auto 50px;
-  color: #ccc;
-  font-size: 17px;
-}
-
-.pass-hero-card {
-  max-width: 1100px;
-  margin: 0 auto;
-  background: #111;
-  border: 1px solid rgba(75, 214, 123, 0.4);
-  border-radius: 20px;
-  display: grid;
-  grid-template-columns: 440px 1fr;
-  overflow: hidden;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
-}
-
-.pass-hero-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.pass-hero-info {
-  padding: 40px;
-  display: flex;
-  flex-direction: column;
-}
-
-.pass-discount-tag {
-  display: inline-block;
-  background: #c0272d;
-  color: #fff;
-  font-weight: 800;
-  font-size: 12px;
-  letter-spacing: 1px;
-  padding: 6px 14px;
-  border-radius: 4px;
-  align-self: flex-start;
-  margin-bottom: 18px;
-}
-
-.pass-hero-info h3 {
-  font-size: 26px;
-  color: #fff;
-  margin-bottom: 20px;
-}
-
-.pass-perks-list {
-  list-style: none;
-  padding: 0;
-  margin-bottom: 25px;
-}
-
-.pass-perks-list li {
-  display: flex;
-  gap: 16px;
-  align-items: start;
-  margin-bottom: 16px;
-}
-
-.perk-bullet {
-  font-size: 24px;
-  line-height: 1.2;
-}
-
-.pass-perks-list strong {
-  display: block;
-  font-size: 16px;
-  color: #fff;
-  margin-bottom: 2px;
-}
-
-.pass-perks-list p {
-  color: #aaa;
-  font-size: 14px;
-  margin: 0;
-}
-
-.pass-price-banner {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 20px 24px;
-  border-radius: 12px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-  margin-bottom: 25px;
-}
-
-.pass-only {
-  font-size: 13px;
-  letter-spacing: 1px;
-  color: #aaa;
-  display: block;
-}
-
-.pass-current-price {
-  font-family: 'Anton', sans-serif;
-  font-size: 44px;
-  color: #4bd67b;
-  line-height: 1;
-  display: inline-block;
-}
-
-.pass-original-price {
-  display: block;
-  font-size: 13px;
-  color: #888;
-  text-decoration: line-through;
-  margin-top: 2px;
-}
-
-.pass-enroll-btn {
-  margin-top: 0;
-  padding: 16px 32px;
-  font-size: 16px;
-  background: #4bd67b;
-  color: #000;
-}
-
-.pass-enroll-btn:hover {
-  background: #39b563;
-}
-
-.pass-bonus-box {
-  background: radial-gradient(circle at center, #241d0e 0%, #161208 100%);
-  border: 1px dashed #e0a415;
-  border-radius: 12px;
-  padding: 22px;
-  text-align: center;
-  position: relative;
-}
-
-.bonus-badge {
-  display: inline-block;
-  background: #e0a415;
-  color: #000;
-  font-weight: 800;
-  font-size: 11px;
-  letter-spacing: 1px;
-  padding: 4px 12px;
-  border-radius: 20px;
-  margin-bottom: 8px;
-}
-
-.pass-bonus-box h4 {
-  font-size: 15px;
-  color: #ccc;
-  letter-spacing: 1px;
-  margin-bottom: 4px;
-}
-
-.pass-bonus-box h3 {
-  font-size: 26px;
-  color: #e0a415;
-  margin-bottom: 8px;
-}
-
-.pass-bonus-box p {
-  color: #ddd;
-  font-size: 13px;
-  line-height: 1.5;
-  margin: 0;
-}
-
-/* PASS 7 STEPS */
-
-.pass-steps-container {
-  max-width: 1100px;
-  margin: 80px auto 0;
-  text-align: center;
-}
-
-/* [FIX] Process Headline: Ensure bright, crisp white visibility on #000 dark background */
-.pass-steps-container .section-header-center {
-  margin-bottom: 45px;
-}
-
-.pass-steps-container .section-header-center h2,
-.online-pass-section .section-header-center h2 {
-  color: #ffffff !important;
-  font-family: "Anton", sans-serif;
-  font-size: 54px;
-  letter-spacing: 2px;
-  line-height: 1.15;
-  text-transform: uppercase;
-  margin: 10px 0 14px;
-}
-
-.pass-steps-container .section-header-center .mini {
-  color: #4bd67b;
-  letter-spacing: 3px;
-  font-size: 12px;
-  font-weight: 700;
-  margin-bottom: 10px;
-}
-
-.pass-steps-container .steps-intro {
-  color: #cbd5e1;
-  font-size: 16px;
-  line-height: 1.6;
-  max-width: 680px;
-  margin: 0 auto;
-}
-
-.pass-steps-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 18px;
-  margin-top: 45px;
-}
-
-.pass-step-card {
-  background: #111;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 14px;
-  padding: 24px;
-  position: relative;
-  transition: 0.3s;
-}
-
-.pass-step-card:hover {
-  border-color: #4bd67b;
-  transform: translateY(-4px);
-}
-
-.step-num {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: #2c7a3f;
-  color: #fff;
-  font-weight: 800;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 16px;
-  margin-bottom: 14px;
-}
-
-.pass-step-card h4 {
-  font-size: 18px;
-  color: #fff;
-  margin-bottom: 10px;
-}
-
-.pass-step-card p {
-  font-size: 13px;
-  color: #aaa;
-  line-height: 1.6;
-  margin: 0;
-}
-
-.pass-step-highlight {
-  background: linear-gradient(135deg, #1b261b 0%, #111 100%);
-  border-color: #4bd67b;
-}
-
-.bonus-num {
-  background: #e0a415;
-  color: #000;
-}
-
-.pass-steps-cta {
-  text-align: center;
-  margin-top: 40px;
-}
-
-.pass-cta-btn {
-  font-size: 17px;
-  padding: 16px 40px;
 }
 
 /* ===== ROUTINE GRID (3-COL) ===== */
