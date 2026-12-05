@@ -15,11 +15,11 @@ const F2FAnalytics = {
   getPackageMeta(packageKey) {
     const PACKAGES = window.PACKAGES || {};
     const pkg = PACKAGES[packageKey];
-    // [NEW/UPDATED] Fallback package prices matching Fat2Fit Villa Upgraded Prices
-    // Note: Hostel, Resort & old Cozy Villa options are commented out per client request.
+    // [NEW/UPDATED] Fallback package prices matching Fat2Fit Hostel + Villa Prices
+    // Note: Resort & old Cozy Villa / Hostel 15d options remain commented out per client request.
     const fallbackPrices = {
+      hostel4: 40678,
       /* [COMMENTED OUT PER CLIENT REQUEST]
-      hostel4: 70000,
       hostel1: 90000,
       villacozy: 121000,
       resortsingle: 235000,
@@ -34,7 +34,6 @@ const F2FAnalytics = {
       villa15d: 42373, // Alias
       villapremium: 101695,
       villa15d_premium: 59322,
-      online3m: 9999,
       founderPt: 80000,
     };
     return {
@@ -42,7 +41,10 @@ const F2FAnalytics = {
       name: pkg ? pkg.label : packageKey || "Fat2Fit Program",
       value: pkg ? pkg.base : fallbackPrices[packageKey] || 0,
       durationDays: pkg && pkg.durationDays ? pkg.durationDays : 30,
-      category: pkg && pkg.type === "online" ? "Online Pass" : "Shimla Villa Camp",
+      category:
+        pkg && pkg.tier === "hostel"
+          ? "Shimla Hostel Camp"
+          : "Shimla Villa Camp",
     };
   },
 };
@@ -75,17 +77,45 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (hamburger && menu) {
     hamburger.addEventListener("click", () => {
-      hamburger.classList.toggle("active");
-      menu.classList.toggle("active");
+      const isOpen = menu.classList.toggle("active");
+      hamburger.classList.toggle("active", isOpen);
+      hamburger.setAttribute("aria-expanded", String(isOpen));
     });
 
     document.querySelectorAll(".menu a").forEach((link) => {
       link.addEventListener("click", () => {
         hamburger.classList.remove("active");
         menu.classList.remove("active");
+        hamburger.setAttribute("aria-expanded", "false");
       });
     });
   }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    if (menu && menu.classList.contains("active")) {
+      menu.classList.remove("active");
+      if (hamburger) {
+        hamburger.classList.remove("active");
+        hamburger.setAttribute("aria-expanded", "false");
+      }
+    }
+    if (popup && popup.classList.contains("show")) {
+      popup.classList.remove("show");
+    }
+    const progModal = document.getElementById("programModal");
+    if (progModal && progModal.classList.contains("show")) {
+      progModal.classList.remove("show");
+    }
+    const lbModal = document.getElementById("lightboxModal");
+    if (lbModal && lbModal.classList.contains("show")) {
+      lbModal.classList.remove("show");
+    }
+    const rModal = document.getElementById("registrationModal");
+    if (rModal && rModal.classList.contains("show")) {
+      rModal.classList.remove("show");
+    }
+  });
 
   /* [NEW] VILLA CARD THUMBNAIL GALLERY SWITCHER */
   document.querySelectorAll(".villa-thumb-strip img").forEach((thumb) => {
@@ -112,15 +142,48 @@ document.addEventListener("DOMContentLoaded", () => {
   const programRegisterBtn = document.getElementById("programRegisterBtn");
 
   const programData = {
+    // [UNCOMMENTED & UPDATED] HOSTEL — FOUR SHARING MODAL DETAILS & PRE-EXISTING HOSTEL PHOTOS
+    "hostel-program": {
+      packageKey: "hostel4",
+      title: "Fat2Fit Hostel — Four Sharing (30-Day Program Only)",
+      images: [
+        { src: "assets/hostel-1.jpeg" },
+        { src: "assets/hostel-2.jpeg" },
+        { src: "assets/hostel-3.jpeg" },
+      ],
+      html: `
+        <h3>Simple, Budget-Friendly Weight Loss Reset</h3>
+        <p>
+          Designed for focused weight loss on a budget — staying at <strong>Fat2Fit Hostel, Shimla</strong>
+          with 4 people sharing a room, standard group workouts, morning walks, and wholesome vegetarian meals.
+        </p>
+
+        <h3>Hostel Program Highlights &amp; Limitations</h3>
+        <ul>
+          <li><strong>Accommodation:</strong> <strong>4 People Sharing</strong> one room</li>
+          <li><strong>Program:</strong> Basic &amp; simple weight-loss program with standard workouts &amp; morning walks</li>
+          <li><strong>Nutrition:</strong> Clean <strong>Vegetarian meals</strong> included (Breakfast 9:30 AM &middot; Dinner 7:30 PM)</li>
+          <li><strong>Joining Date:</strong> Strictly <strong>1st of every month only</strong></li>
+          <li><strong>15-Day Option:</strong> <strong>Not available</strong> in Hostel (30-Day camp only)</li>
+          <li><strong>Connectivity &amp; Utilities:</strong> <strong>No Wi-Fi / Internet</strong> &middot; <strong>No power backup</strong></li>
+        </ul>
+
+        <h3>Hostel Pricing Plan (Excl. GST &rarr; Incl. 18% GST)</h3>
+        <div class="modal-price-box">
+          <p><strong>30-Day Package &middot; Four Sharing:</strong> <span>₹40,678</span> <small>(<strong>₹48,000 incl. 18% GST</strong> &middot; 50% Advance: ₹24,000)</small></p>
+          <small>Includes stay, standard workouts &amp; vegetarian meals &middot; Laundry &amp; heater charges extra &middot; Remaining 50% (₹24,000) due on arrival</small>
+        </div>
+      `,
+    },
+
     /* ========================================================================
-     * [COMMENTED OUT PER CLIENT REQUEST] HOSTEL & RESORT MODAL DETAILS
-     * Uncomment if Hostel or Resort tiers are re-enabled.
+     * [COMMENTED OUT PER CLIENT REQUEST] RESORT MODAL DETAILS
+     * Uncomment if Resort tier is re-enabled.
      *
-     * "hostel-program": { packageKey: "hostel4", title: "Fat2Fit Hostel", ... },
      * "resort-program": { packageKey: "resortsingle", title: "Fat2Fit Resorts", ... },
      * ======================================================================== */
 
-    // [NEW] VILLA — DOUBLE SHARING MODAL DETAILS & UPLOADED ROOM PHOTOS
+    // [UPDATED] VILLA — DOUBLE SHARING MODAL DETAILS & UPLOADED ROOM PHOTOS
     "villa-double-program": {
       packageKey: "villadouble30d",
       title: "Fat2Fit Villa — Double Sharing (30-Day & 15-Day)",
@@ -133,19 +196,18 @@ document.addEventListener("DOMContentLoaded", () => {
       html: `
         <h3>This Is Not A Holiday. This Is A Weight Loss Reset.</h3>
         <p>
-          An effective, community-driven residential weight-loss retreat inside
-          our scenic Shimla Villa — featuring twin-bed Double Sharing rooms,
-          structured group workouts of 12 participants, and clean vegetarian
-          weight-loss nutrition.
+          An effective, comfortable residential weight-loss retreat inside our scenic Shimla Villa —
+          featuring twin-bed Double Sharing rooms (2 people sharing), customized meal planning,
+          specialized exercises, rehabilitation &amp; corrective fitness sessions, plus Wi-Fi and power backup.
         </p>
 
         <h3>Key Program Highlights</h3>
         <ul>
-          <li><strong>Workouts:</strong> Group Workout of <strong>12 People</strong> (Morning Walk 7:00 AM &middot; Main Workout 4:00 PM)</li>
-          <li><strong>Nutrition:</strong> <strong>Basic Nutrition for Weight-Loss</strong> (Vegetarian meals included: Breakfast 9:30 AM &middot; Dinner 7:30 PM)</li>
-          <li><strong>Accommodation:</strong> <strong>Double Sharing Room</strong> with twin beds, attached modern washroom, wardrobe &amp; TV</li>
-          <li><strong>Joining Dates:</strong> Fixed batches on the <strong>1st or 15th of each month</strong></li>
-          <li><strong>Schedule:</strong> 6 days training &middot; <strong>Sunday Off</strong> for rest and recovery</li>
+          <li><strong>Accommodation:</strong> <strong>2 People Sharing one room</strong> with twin beds, attached modern washroom, wardrobe &amp; TV</li>
+          <li><strong>Nutrition:</strong> <strong>Customized meal planning</strong> (Vegetarian meals included: Breakfast 9:30 AM &middot; Dinner 7:30 PM)</li>
+          <li><strong>Specialized Coaching:</strong> Exercises tailored as per individual health conditions + <strong>rehabilitation &amp; corrective fitness sessions</strong> (Group of 12)</li>
+          <li><strong>Villa Amenities:</strong> <strong>Wi-Fi / Internet facility</strong> &amp; <strong>Power backup</strong></li>
+          <li><strong>Joining Dates &amp; Options:</strong> <strong>1st or 15th of every month</strong> &middot; Available in <strong>30-Day &amp; 15-Day</strong> durations (Sunday Off)</li>
         </ul>
 
         <h3>Bootcamp Pricing Plans (Excl. GST &rarr; Incl. 18% GST)</h3>
@@ -175,20 +237,18 @@ document.addEventListener("DOMContentLoaded", () => {
         <h3>This Is Not A Holiday. This Is A Weight Loss Reset.</h3>
         <p>
           Our flagship, ultra-focused Villa transformation experience — combining a
-          <strong>Premium Private Big Room &amp; Washroom</strong> with an intimate workout
-          group of just <strong>4 people</strong>, fully <strong>customised meals</strong>,
-          customised injury/goal workout programming, and complete flexibility to
-          <strong>join any date</strong>.
+          <strong>Private Room (Single Occupancy) / Big Room &amp; Washroom</strong> with an intimate workout
+          group of just <strong>4 people</strong>, customized meal planning, specialized health-condition exercises,
+          rehabilitation &amp; corrective fitness sessions, Wi-Fi, power backup, and maximum personal comfort.
         </p>
 
-        <h3>Difference &amp; Single Premium Privileges</h3>
+        <h3>Single Premium Privileges</h3>
         <ul>
-          <li><strong>Workouts:</strong> Exclusive <strong>Group of 4 People</strong> in Workouts</li>
-          <li><strong>Customised Workout:</strong> Tailored to your <strong>Specific Goal or Health Issue</strong> if needed (orthopedic/rehab friendly)</li>
-          <li><strong>Accommodation:</strong> <strong>Premium Private Big Room &amp; Washroom</strong> with elevated mountain views &amp; privacy</li>
-          <li><strong>Nutrition:</strong> <strong>Customised Meals</strong> (Vegetarian nutrition tailored specifically for your goals &amp; health needs)</li>
-          <li><strong>Joining Date:</strong> <strong>Join ANY Date</strong> — pick your preferred start date with no waiting for monthly batches!</li>
-          <li><strong>Schedule:</strong> Morning Walk 7:00 AM &middot; Breakfast 9:30 AM &middot; Workout 4:00 PM &middot; Dinner 7:30 PM &middot; <strong>Sunday Off</strong></li>
+          <li><strong>Accommodation:</strong> <strong>Private Room (Single Occupancy)</strong> — Big Room &amp; Washroom with more privacy &amp; personal comfort</li>
+          <li><strong>Workouts &amp; Rehab:</strong> Exclusive <strong>Group of 4 People</strong> + specialized exercises as per health conditions &amp; <strong>rehabilitation / corrective fitness sessions</strong></li>
+          <li><strong>Nutrition:</strong> <strong>Customized meal planning</strong> (Vegetarian nutrition tailored specifically to your body &amp; goals)</li>
+          <li><strong>Villa Amenities:</strong> <strong>Wi-Fi / Internet facility</strong> &amp; <strong>Power backup</strong></li>
+          <li><strong>Joining Dates &amp; Options:</strong> <strong>1st or 15th batches</strong> &amp; <strong>Join ANY Date</strong> flexibility &middot; 30-Day &amp; 15-Day options (Sunday Off)</li>
         </ul>
 
         <h3>Bootcamp Pricing Plans (Excl. GST &rarr; Incl. 18% GST)</h3>
@@ -344,17 +404,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 2. Brochure Download
-  const brochureBtn = document.querySelector(".download-brochure-btn");
-  if (brochureBtn) {
-    brochureBtn.addEventListener("click", () => {
-      F2FAnalytics.trackCustom("DownloadBrochure", {
-        content_name: "Fat2Fit Camp Brochure",
-      });
-    });
-  }
-
-  // 3. Google Maps Location Clicks
+  // Google Maps Location Clicks
   document.querySelectorAll(".location-map-btn, .footer-location-link").forEach((link) => {
     link.addEventListener("click", () => {
       F2FAnalytics.track("FindLocation", {
@@ -421,7 +471,7 @@ document.addEventListener("DOMContentLoaded", () => {
       { threshold: 0.35 }
     );
 
-    ["programs", "founder-pt", "online-pass", "routine", "location", "terms", "testimonials", "coach", "about"].forEach(
+    ["programs", "founder-pt", "routine", "location", "terms", "faq", "testimonials", "coach", "about"].forEach(
       (id) => {
         const el = document.getElementById(id);
         if (el) sectionObserver.observe(el);
@@ -579,6 +629,34 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function updateBatchDayOptions() {
     if (!monthSelect) return;
+
+    const selectedPkg = packageSelect ? PACKAGES[packageSelect.value] : null;
+    const isFirstOnly = !!(selectedPkg && selectedPkg.joiningType === "first_only");
+
+    const now = new Date();
+    const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+    const parseMonthVal = (val) => {
+      const p = (val || "").split(" ");
+      return { monthIndex: MONTH_NAMES.indexOf(p[0]), year: parseInt(p[1], 10) };
+    };
+
+    // For Hostel (1st of every month only), if current month's 1st has passed, advance to next upcoming 1st
+    if (isFirstOnly && monthSelect.options.length > 1) {
+      const cur = parseMonthVal(monthSelect.value);
+      const cur1Date = new Date(cur.year, cur.monthIndex, 1);
+      if (isNaN(cur1Date.getTime()) || cur1Date <= todayStart) {
+        for (let i = 0; i < monthSelect.options.length; i++) {
+          const optParsed = parseMonthVal(monthSelect.options[i].value);
+          const opt1Date = new Date(optParsed.year, optParsed.monthIndex, 1);
+          if (!isNaN(opt1Date.getTime()) && opt1Date > todayStart) {
+            monthSelect.selectedIndex = i;
+            break;
+          }
+        }
+      }
+    }
+
     const monthVal = monthSelect.value;
     if (!monthVal) return;
 
@@ -589,14 +667,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!day1Input || !day15Input) return;
 
-    const parts = monthVal.split(" ");
-    const monthName = parts[0];
-    const year = parseInt(parts[1], 10);
-    const monthIndex = MONTH_NAMES.indexOf(monthName);
-
-    const now = new Date();
-    const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-
+    const { monthIndex, year } = parseMonthVal(monthVal);
     const batch1Date = new Date(year, monthIndex, 1);
     const batch15Date = new Date(year, monthIndex, 15);
 
@@ -610,12 +681,13 @@ document.addEventListener("DOMContentLoaded", () => {
       if (isBatch1Past) {
         day1Label.classList.add("disabled");
         day1Label.title = "This batch date has already passed";
-        if (!day1Label.querySelector(".batch-passed-tag")) {
-          const tag = document.createElement("span");
+        let tag = day1Label.querySelector(".batch-passed-tag");
+        if (!tag) {
+          tag = document.createElement("span");
           tag.className = "batch-passed-tag";
-          tag.textContent = "Passed";
           day1Label.appendChild(tag);
         }
+        tag.textContent = "Passed";
       } else {
         day1Label.classList.remove("disabled");
         day1Label.removeAttribute("title");
@@ -624,18 +696,22 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
-    // 15th of Month
-    day15Input.disabled = isBatch15Past;
+    // 15th of Month (disabled if past OR if package is Hostel first_only)
+    const disable15 = isBatch15Past || isFirstOnly;
+    day15Input.disabled = disable15;
     if (day15Label) {
-      if (isBatch15Past) {
+      if (disable15) {
         day15Label.classList.add("disabled");
-        day15Label.title = "This batch date has already passed";
-        if (!day15Label.querySelector(".batch-passed-tag")) {
-          const tag = document.createElement("span");
+        day15Label.title = isFirstOnly
+          ? "Hostel joining is strictly 1st of every month only"
+          : "This batch date has already passed";
+        let tag = day15Label.querySelector(".batch-passed-tag");
+        if (!tag) {
+          tag = document.createElement("span");
           tag.className = "batch-passed-tag";
-          tag.textContent = "Passed";
           day15Label.appendChild(tag);
         }
+        tag.textContent = isFirstOnly ? "1st Only" : "Passed";
       } else {
         day15Label.classList.remove("disabled");
         day15Label.removeAttribute("title");
@@ -664,6 +740,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // [NEW/UPDATED] Switch date picker UI based on package:
   // - Online Pass: hide date selectors
   // - Single Premium (joiningType === "any"): show custom calendar input ("Join Any Date")
+  // - Hostel (joiningType === "first_only"): show 1st-of-month-only batch selector
   // - Double Sharing (joiningType === "fixed"): show 1st / 15th batch selector
   function handlePackageChange() {
     const pkg = PACKAGES[packageSelect.value];
@@ -815,7 +892,7 @@ document.addEventListener("DOMContentLoaded", () => {
         day = `${d}`;
         scheduleDisplay = `${formatted} (Join Any Date)`;
       } else {
-        // Double Sharing Fixed Batch Date (1st or 15th of Each Month)
+        // Fixed Batch Date (Double Sharing: 1st or 15th; Hostel: 1st only)
         month = monthSelect ? monthSelect.value : "";
         const dayInput = form.querySelector('input[name="regDay"]:checked');
         if (!month || !dayInput || dayInput.disabled) {
@@ -824,6 +901,12 @@ document.addEventListener("DOMContentLoaded", () => {
           return;
         }
         day = dayInput.value;
+
+        if (pkg.joiningType === "first_only" && day !== "1") {
+          formError.textContent =
+            "Fat2Fit Hostel joining is strictly on the 1st of every month only.";
+          return;
+        }
 
         // Strictly block any previous month or past batch date
         const parts = month.split(" ");
@@ -923,7 +1006,12 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   function renderSummary(b) {
-    const durationText = b.isOnline ? "3 Months (90 Days)" : `${b.durationDays} Days Villa Camp`;
+    const isHostel =
+      b.packageKey === "hostel4" ||
+      (PACKAGES[b.packageKey] && PACKAGES[b.packageKey].tier === "hostel");
+    const durationText = b.isOnline
+      ? "3 Months (90 Days)"
+      : `${b.durationDays} Days ${isHostel ? "Hostel" : "Villa"} Camp`;
     const payNowLabel = b.isOnline
       ? "Full Payment"
       : b.durationDays === 15
@@ -1152,7 +1240,13 @@ document.addEventListener("DOMContentLoaded", () => {
       year: "numeric",
     });
     const paid = !!b.txnId;
-    const durationText = b.isOnline ? "3 Months (Online)" : `${b.durationDays} Days Camp`;
+    const isHostel =
+      b.packageKey === "hostel4" ||
+      (PACKAGES[b.packageKey] && PACKAGES[b.packageKey].tier === "hostel");
+    const campLocationLabel = isHostel
+      ? "Fat2Fit Hostel, Shimla (Pincode 171219)"
+      : "Fat2Fit Villa, Shimla (Pincode 171219)";
+    const durationText = b.isOnline ? "3 Months (Online)" : `${b.durationDays} Days ${isHostel ? "Hostel" : "Villa"} Camp`;
 
     invoiceContent.innerHTML = `
       <div class="invoice-topbar"></div>
@@ -1160,7 +1254,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <img class="invoice-logo-img" src="assets/logo.png" alt="Fat2Fit logo" />
         <div>
           <h2>FAT2FIT</h2>
-          <p>Weight Loss &amp; Detox Camp Retreat, Shimla &middot; Online Coaching</p>
+          <p>Weight Loss &amp; Detox Camp Retreat, Shimla</p>
           <p class="invoice-tagline">Better Health, A Brighter You</p>
         </div>
       </div>
@@ -1188,7 +1282,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <div class="invoice-row"><span>Program</span><span><strong>${escapeHtml(b.packageLabel)}</strong></span></div>
           <div class="invoice-row"><span>Duration</span><span>${escapeHtml(durationText)}</span></div>
           <div class="invoice-row"><span>Schedule</span><span>${escapeHtml(b.scheduleDisplay || (b.isOnline ? "Starts Immediately upon onboarding" : `${b.month}, ${b.day === "1" ? "1st" : "15th"}`))}</span></div>
-          <div class="invoice-row"><span>Location</span><span>${b.isOnline ? "Online (Home Transformation)" : "Fat2Fit Villa, Shimla (Pincode 171219)"}</span></div>
+          <div class="invoice-row"><span>Location</span><span>${b.isOnline ? "Online (Home Transformation)" : campLocationLabel}</span></div>
           <div class="invoice-row"><span>Payment Status</span><span><strong>${paid ? "PAID" : "PENDING"}</strong></span></div>
         </div>
       </div>
@@ -1226,7 +1320,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       <div class="invoice-footer">
         <p><strong>Next Steps:</strong> ${b.isOnline ? "Look out for your onboarding message on WhatsApp and Week 1 guide over email." : "We'll be in touch regarding travel instructions and camp arrival protocols."}</p>
-        <p>+91 9873420987 &middot; ${BUSINESS_EMAIL} &middot; Fat2Fit Villa, Shimla &middot; www.fat2fit.in</p>
+        <p>+91 9873420987 &middot; ${BUSINESS_EMAIL} &middot; Fat2Fit Hostel &amp; Villa, Shimla &middot; fat2fitbyeddeys.com</p>
         <p>GSTIN: 07FJKPS7637P1Z1 &middot; Aditya Sharma, trading as Eddey's</p>
       </div>
     `;
@@ -1245,6 +1339,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function buildWhatsappCopyLink(b) {
     // [NEW/UPDATED] Clarify Full Payment vs 50% Advance and custom vs fixed joining date in WhatsApp copy text
+    const isHostel =
+      b.packageKey === "hostel4" ||
+      (PACKAGES[b.packageKey] && PACKAGES[b.packageKey].tier === "hostel");
     const scheduleStr = b.scheduleDisplay || (b.isOnline ? "Immediate Online Start" : `${b.month}, ${b.day === "1" ? "1st" : "15th"}`);
     const lines = [
       "New Fat2Fit Registration & Payment",
@@ -1260,7 +1357,7 @@ document.addEventListener("DOMContentLoaded", () => {
       `Allergies/Diet: ${b.allergies}`,
       `Medical History: ${b.additional}`,
       `Program: ${b.packageLabel}`,
-      `Duration: ${b.isOnline ? "3 Months Online" : `${b.durationDays} Days Villa Camp`}`,
+      `Duration: ${b.isOnline ? "3 Months Online" : `${b.durationDays} Days ${isHostel ? "Hostel" : "Villa"} Camp`}`,
       `Joining Date: ${scheduleStr}`,
       `Base Fee: ${formatINR(b.base)}`,
       b.gst > 0 ? `GST (18%): ${formatINR(b.gst)}` : null,

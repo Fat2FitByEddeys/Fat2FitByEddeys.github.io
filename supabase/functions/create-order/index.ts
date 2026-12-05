@@ -1,11 +1,17 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts"
 
 const PACKAGES: Record<string, { label: string; base: number; finalPrice?: number; durationDays?: number; type?: string; isFullPayment?: boolean }> = {
+  // ------------------------------------------------------------------------
+  // [NEW/UPDATED] FAT2FIT HOSTEL — FOUR SHARING (30 DAYS ONLY)
+  // Brochure Price (Incl. 18% GST): ₹48,000 | Base (Excl. GST): ₹40,678
+  // 50% Advance: ₹24,000 | Remaining 50%: ₹24,000 on arrival (No 15-day option)
+  // ------------------------------------------------------------------------
+  hostel4: { label: "Fat2Fit Hostel — Four Sharing (30 Days)", base: 40678, finalPrice: 48000, durationDays: 30, type: "camp" },
+
   /* ========================================================================
-   * [COMMENTED OUT PER CLIENT REQUEST] HOSTEL, RESORT & OLD COZY VILLA OPTIONS
-   * Disabled on backend so payments for Hostel & Resort are blocked until re-enabled.
+   * [COMMENTED OUT PER CLIENT REQUEST] HOSTEL PRIVATE, HOSTEL 15D, RESORT & OLD COZY VILLA
+   * Disabled on backend until re-enabled.
    *
-   * hostel4: { label: "Fat2Fit Hostel — Dual Sharing (30 Days)", base: 70000, durationDays: 30, type: "camp" },
    * hostel1: { label: "Fat2Fit Hostel — Private Room (30 Days)", base: 90000, durationDays: 30, type: "camp" },
    * villacozy: { label: "Fat2Fit Villa — Cozy Private Room (30 Days)", base: 121000, durationDays: 30, type: "camp" },
    * resortsingle: { label: "Fat2Fit Resort — Individual Resort Cottage (30 Days)", base: 235000, durationDays: 30, type: "camp" },
@@ -33,9 +39,6 @@ const PACKAGES: Record<string, { label: string; base: number; finalPrice?: numbe
   villapremium: { label: "Fat2Fit Villa — Single Premium (30 Days)", base: 101695, finalPrice: 120000, durationDays: 30, type: "camp" },
   villa15d_premium: { label: "Fat2Fit Villa — Single Premium (15 Days)", base: 59322, finalPrice: 70000, durationDays: 15, type: "camp", isFullPayment: true },
 
-  // Online Transformation Subscription
-  online3m: { label: "Fat2Fit 3-Month Pass (Online Training & Diet)", base: 9999, durationDays: 90, type: "online", isFullPayment: true },
-
   // 1-on-1 Add-On with Founder
   founderPt: { label: "Personal Training with Founder (1-on-1)", base: 80000, durationDays: 30, type: "addon" },
 };
@@ -60,15 +63,12 @@ serve(async (req) => {
     const pkg = PACKAGES[packageKey];
     let advance = pkg.base;
 
-    if (pkg.type === 'online') {
-      // Online Pass: One-time payment in full (no additional GST)
-      advance = pkg.base;
-    } else if (pkg.durationDays === 15 || pkg.isFullPayment) {
-      // [NEW/UPDATED] 15-Day Villa Camp: 100% Full Payment of exact GST-inclusive finalPrice
+    if (pkg.durationDays === 15 || pkg.isFullPayment) {
+      // 15-Day Camp: 100% Full Payment of exact GST-inclusive finalPrice
       const total = pkg.finalPrice ? pkg.finalPrice : Math.round(pkg.base * 1.18);
       advance = total;
     } else {
-      // [NEW/UPDATED] 30-Day Villa Camp: 50% advance on GST-inclusive finalPrice, remaining 50% on arrival
+      // 30-Day Camp (Hostel & Villa): 50% advance on GST-inclusive finalPrice, remaining 50% on arrival
       const total = pkg.finalPrice ? pkg.finalPrice : Math.round(pkg.base * 1.18);
       advance = Math.round(total / 2);
     }

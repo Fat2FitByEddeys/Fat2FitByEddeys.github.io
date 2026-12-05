@@ -13,18 +13,29 @@
 
 (function () {
   const PACKAGES = {
+    // ------------------------------------------------------------------------
+    // [NEW/UPDATED] FAT2FIT HOSTEL — FOUR SHARING (30 DAYS ONLY)
+    // Brochure Price (Incl. 18% GST): ₹48,000 | Reverse-calculated Base (Excl. GST): ₹40,678
+    // Payment: 50% Advance (₹24,000) | Remaining 50% (₹24,000) on arrival
+    // Rules: 4 people sharing · Basic weight-loss program · Veg meals · No Wi-Fi · No power backup
+    // Joining: Strictly 1st of every month only (No 15-day option)
+    // ------------------------------------------------------------------------
+    hostel4: {
+      label: "Fat2Fit Hostel — Four Sharing (30 Days)",
+      base: 40678,
+      finalPrice: 48000,
+      durationDays: 30,
+      type: "camp",
+      tier: "hostel",
+      joiningType: "first_only", // Strictly 1st of every month only
+      desc: "per person / 30 days · Four Sharing Room · (₹48,000 incl. 18% GST · 50% Advance: ₹24,000)",
+    },
+
     /* ========================================================================
-     * [COMMENTED OUT PER CLIENT REQUEST] HOSTEL, RESORT & OLD COZY VILLA OPTIONS
-     * Commented out across frontend & backend so only Fat2Fit Villa tiers
-     * (Double Sharing & Single Premium) + Online Pass are active.
+     * [COMMENTED OUT PER CLIENT REQUEST] HOSTEL PRIVATE, HOSTEL 15D, RESORT & OLD COZY VILLA
+     * Commented out across frontend & backend (Hostel now has Four Sharing 30d only;
+     * 15-Day option is available in Villa only).
      *
-     * hostel4: {
-     *   label: "Fat2Fit Hostel — Dual Sharing (30 Days)",
-     *   base: 70000,
-     *   durationDays: 30,
-     *   type: "camp",
-     *   desc: "per person / 30 days · Dual Sharing Room · +18% GST",
-     * },
      * hostel1: {
      *   label: "Fat2Fit Hostel — Private Room (30 Days)",
      *   base: 90000,
@@ -46,43 +57,11 @@
      *   type: "camp",
      *   desc: "per person / 30 days · Individual Resort Cottage · +18% GST",
      * },
-     * hostel15d_shared: {
-     *   label: "Fat2Fit Hostel — Double Sharing Room (15 Days)",
-     *   base: 35000,
-     *   finalPrice: 41300,
-     *   durationDays: 15,
-     *   type: "camp",
-     *   isFullPayment: true,
-     *   desc: "per person / 15 days · Double Sharing Room · +18% GST (Final ₹41,300 Full Payment)",
-     * },
-     * hostel15d_private: {
-     *   label: "Fat2Fit Hostel — Single Private Room (15 Days)",
-     *   base: 45000,
-     *   finalPrice: 53100,
-     *   durationDays: 15,
-     *   type: "camp",
-     *   isFullPayment: true,
-     *   desc: "per person / 15 days · Single Private Room · +18% GST (Final ₹53,100 Full Payment)",
-     * },
+     * hostel15d_shared: { ... },
+     * hostel15d_private: { ... },
      * hostel15d: { ... },
-     * villa15d_cozy: {
-     *   label: "Fat2Fit Villa — Cozy Private Room (15 Days)",
-     *   base: 60500,
-     *   finalPrice: 71390,
-     *   durationDays: 15,
-     *   type: "camp",
-     *   isFullPayment: true,
-     *   desc: "per person / 15 days · Cozy Private Room · +18% GST (Final ₹71,390 Full Payment)",
-     * },
-     * resort15d: {
-     *   label: "Fat2Fit Resort — Individual Resort Cottage (15 Days)",
-     *   base: 117500,
-     *   finalPrice: 138650,
-     *   durationDays: 15,
-     *   type: "camp",
-     *   isFullPayment: true,
-     *   desc: "per person / 15 days · Single Sharing Cottage · +18% GST (Final ₹1,38,650 Full Payment)",
-     * },
+     * villa15d_cozy: { ... },
+     * resort15d: { ... },
      * ======================================================================== */
 
     // ------------------------------------------------------------------------
@@ -155,17 +134,6 @@
       joiningType: "any", // Join any upcoming date
       isFullPayment: true,
       desc: "per person / 15 days · Single Private Big Room & Washroom · (₹70,000 incl. 18% GST · 100% Full Payment)",
-    },
-
-    // Online Transformation Subscription
-    online3m: {
-      label: "Fat2Fit 3-Month Pass (Online Training & Diet)",
-      base: 9999,
-      durationDays: 90,
-      type: "online",
-      isFullPayment: true,
-      originalPrice: 20000,
-      desc: "One-Time All-Inclusive Pass",
     },
 
     // 1-on-1 Add-On with Founder
@@ -248,7 +216,14 @@
       Array.from(regPackageSelect.options).forEach((opt) => {
         const pkg = PACKAGES[opt.value];
         if (pkg) {
-          const joinHint = pkg.joiningType === "any" ? "Join Any Date" : pkg.joiningType === "fixed" ? "1st / 15th Batch" : "";
+          const joinHint =
+            pkg.joiningType === "any"
+              ? "Join Any Date"
+              : pkg.joiningType === "first_only"
+              ? "1st Only"
+              : pkg.joiningType === "fixed"
+              ? "1st / 15th Batch"
+              : "";
           const joinStr = joinHint ? ` · ${joinHint}` : "";
           if (pkg.type === "online") {
             opt.textContent = `${pkg.label} (${formatINR(pkg.base)} One-Time)`;

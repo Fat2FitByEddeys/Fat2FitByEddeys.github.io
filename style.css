@@ -110,11 +110,45 @@ li {
   background: #235c30;
 }
 
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: 16px;
+  background: #2c7a3f;
+  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  z-index: 9999;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus-visible {
+  top: 14px;
+  outline: 2px solid #fabf33;
+  outline-offset: 2px;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 2px solid #4bd67b;
+  outline-offset: 2px;
+}
+
 .hamburger {
   display: none;
   flex-direction: column;
   gap: 5px;
   cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 6px;
 }
 
 .hamburger span {
@@ -165,7 +199,8 @@ li {
   line-height: 0.9;
 }
 
-.hero h3 {
+.hero h3,
+.hero .hero-subtitle {
   font-size: 24px;
   font-weight: 400;
   margin-top: 10px;
@@ -339,6 +374,11 @@ li {
   font-size: 28px;
   cursor: pointer;
   opacity: 0.8;
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: inherit;
+  line-height: 1;
 }
 
 .popup-buttons {
@@ -858,8 +898,11 @@ li {
   padding: 22px;
 }
 
+.founder-pt-item h3,
 .founder-pt-item h4 {
+  font-family: "Space Grotesk", sans-serif;
   font-size: 18px;
+  font-weight: 700;
   color: #fff;
   margin-bottom: 8px;
 }
@@ -1449,8 +1492,11 @@ li {
   font-size: 38px;
 }
 
+.location-feature h3,
 .location-feature h4 {
+  font-family: "Space Grotesk", sans-serif;
   font-size: 18px;
+  font-weight: 700;
   color: #000;
   margin-bottom: 5px;
 }
@@ -1567,6 +1613,9 @@ li {
   cursor: pointer;
   color: white;
   background: rgba(255, 255, 255, 0.1);
+  border: none;
+  padding: 0;
+  line-height: 1;
   width: 50px;
   height: 50px;
   border-radius: 50%;
@@ -1740,6 +1789,10 @@ li {
   color: white;
   cursor: pointer;
   z-index: 100;
+  background: transparent;
+  border: none;
+  padding: 0;
+  line-height: 1;
 }
 
 .lightbox-prev,
@@ -2213,8 +2266,135 @@ li {
   border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-.footer-content h3 {
+.footer-content h3,
+.footer-content .footer-brand {
+  font-family: "Anton", sans-serif;
   font-size: 34px;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ===== FAQ SECTION (SEO & AI SEARCH DISCOVERABILITY) ===== */
+.faq-section {
+  background: #0b1120;
+  color: #f8fafc;
+}
+
+.faq-container {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.faq-lead {
+  max-width: 740px;
+  margin: 12px auto 34px;
+  color: #cbd5e1;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.faq-item {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.faq-item[open] {
+  border-color: rgba(75, 214, 123, 0.45);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 18px 22px;
+  font-weight: 700;
+  font-size: 16.5px;
+  color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  font-size: 22px;
+  font-weight: 700;
+  color: #4bd67b;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+  color: #fabf33;
+}
+
+.faq-answer {
+  padding: 0 22px 18px;
+  color: #cbd5e1;
+  font-size: 15px;
+  line-height: 1.7;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding-top: 14px;
+}
+
+/* ===== WHO SHOULD JOIN (ABOUT SUITABILITY CARDS) ===== */
+.fit-audience-grid {
+  max-width: 1080px;
+  margin: 34px auto 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.fit-audience-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px 22px;
+  text-align: left;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.fit-audience-card h3 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: #123d26;
+  margin-bottom: 6px;
+}
+
+.fit-audience-card p {
+  font-size: 14.5px;
+  color: #334155;
+  line-height: 1.6;
+  margin: 0;
 }
 
 .footer-location-link,
@@ -2277,6 +2457,9 @@ li {
   cursor: pointer;
   color: white;
   background: rgba(255, 255, 255, 0.1);
+  border: none;
+  padding: 0;
+  line-height: 1;
   width: 50px;
   height: 50px;
   border-radius: 50%;
@@ -2717,6 +2900,12 @@ li {
   justify-content: center;
 }
 
+.three-program-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 1280px;
+  justify-content: center;
+}
+
 .hotel-package-card,
 .routine-col,
 .villa-duration-col,
@@ -2729,6 +2918,11 @@ li {
 .villa-routine-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   max-width: 920px;
+}
+
+.three-routine-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 1180px;
 }
 
 .tier-eyebrow-pill {
@@ -2751,6 +2945,12 @@ li {
   border-color: rgba(250, 191, 51, 0.45);
 }
 
+.tier-eyebrow-pill.hostel-pill {
+  background: rgba(249, 115, 22, 0.16);
+  color: #fb923c;
+  border-color: rgba(249, 115, 22, 0.45);
+}
+
 .hotel-package-header span:not(.tier-eyebrow-pill) {
   display: block;
   font-family: "Anton", sans-serif;
@@ -2759,12 +2959,43 @@ li {
   color: #fff;
 }
 
-/* Thumbnail Strip under Villa Card Main Image */
+/* Hostel Unavailable 15-Day Column & Red Exclusion Row */
+.hostel-no-15d-col {
+  opacity: 0.78;
+  border-style: dashed;
+}
+
+.duration-pill.muted-pill {
+  background: rgba(148, 163, 184, 0.18);
+  color: #cbd5e1;
+}
+
+.hostel-no-15d-col .no-15d-text {
+  color: #94a3b8;
+  font-size: 28px;
+}
+
+.pay-rule-pill.unavailable {
+  background: rgba(239, 68, 68, 0.16);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+.package-point.pkg-no-x span {
+  color: #f87171;
+  font-weight: 900;
+}
+
+/* Thumbnail Strip under Card Main Image */
 .villa-thumb-strip {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 8px;
   padding: 0 16px 16px;
+}
+
+.villa-thumb-strip.hostel-thumb-strip {
+  grid-template-columns: repeat(3, 1fr);
 }
 
 .villa-thumb-strip img {
@@ -2814,14 +3045,17 @@ li {
   border: 1px dashed rgba(224, 164, 21, 0.55);
 }
 
-.villa-duration-col h3 {
+.villa-duration-col h3,
+.villa-duration-col .price-fig {
+  font-family: "Anton", sans-serif;
   font-size: clamp(24px, 2.4vw, 30px);
   margin: 4px 0 4px;
   color: #fff;
   word-break: break-word;
 }
 
-.villa-duration-col.villa-duration-15d h3 {
+.villa-duration-col.villa-duration-15d h3,
+.villa-duration-col.villa-duration-15d .price-fig {
   color: #fabf33;
 }
 
@@ -2973,6 +3207,68 @@ li {
   text-align: center;
 }
 
+/* Key Differences At A Glance (Hostel vs Villa) */
+.key-diff-strip {
+  margin-top: 28px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(250, 191, 51, 0.28);
+  border-radius: 14px;
+  padding: 20px 22px;
+}
+
+.key-diff-title {
+  text-align: center;
+  font-family: "Anton", sans-serif;
+  letter-spacing: 1px;
+  font-size: 18px;
+  color: #fabf33;
+  margin-bottom: 14px;
+}
+
+.key-diff-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.key-diff-item {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.key-diff-item strong {
+  color: #f8fafc;
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.key-diff-item span {
+  color: #4bd67b;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.choose-package-tagline {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 14px;
+  color: #e2e8f0;
+  letter-spacing: 0.3px;
+}
+
+.choose-package-tagline strong {
+  color: #fabf33;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
 /* Custom Calendar Date Picker inside Registration Modal (Single Premium) */
 .reg-custom-date-box {
   background: rgba(250, 191, 51, 0.07);
@@ -3066,8 +3362,9 @@ li {
   }
 
   .packages-grid,
-  .villa-only-grid {
-    gap: 24px;
+  .villa-only-grid,
+  .three-program-grid {
+    gap: 20px;
   }
 
   .coach-section {
@@ -3140,7 +3437,16 @@ li {
     grid-template-columns: 340px 1fr;
   }
 
-  .villa-only-grid {
+  .villa-only-grid,
+  .three-program-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .three-routine-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .key-diff-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -3165,7 +3471,8 @@ li {
     grid-template-columns: 1fr;
   }
 
-  .villa-only-grid {
+  .villa-only-grid,
+  .three-program-grid {
     grid-template-columns: 1fr;
     max-width: 580px;
     margin-left: auto;
@@ -3173,9 +3480,15 @@ li {
   }
 
   .villa-routine-grid,
+  .three-routine-grid,
   .routine-grid {
     grid-template-columns: 1fr;
     max-width: 580px;
+  }
+
+  .key-diff-grid,
+  .fit-audience-grid {
+    grid-template-columns: 1fr;
   }
 
   .location-content {
@@ -3199,6 +3512,11 @@ li {
   .refund-timeline {
     grid-template-columns: 1fr;
   }
+}
+
+.diff-no {
+  color: #f87171;
+  font-weight: 700;
 }
 
 /* Mobile Phones (<= 768px) */
@@ -3231,8 +3549,19 @@ li {
     font-size: 56px;
   }
 
-  .hero h3 {
+  .hero h3,
+  .hero .hero-subtitle {
     font-size: 19px;
+  }
+
+  .faq-item summary {
+    padding: 15px 16px;
+    font-size: 15px;
+  }
+
+  .faq-answer {
+    padding: 12px 16px 16px;
+    font-size: 14px;
   }
 
   .section {
