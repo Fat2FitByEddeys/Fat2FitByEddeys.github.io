@@ -259,15 +259,16 @@ serve(async (req) => {
         cy -= rowHeight;
       };
 
-      // [NEW/UPDATED] Invoice line items: Handle Online Pass, 15-Day Camps (100% Full Payment), and 30-Day Camps (50% Advance)
+      // [NEW/UPDATED] Invoice line items: Handle Online Pass, Full Payment in advance (15-Day Villa & 30-Day Hostel), and 50% Advance (30-Day Villa)
       if (bookingData.isOnline) {
         drawFeeRow('Fat2Fit 3-Month Online Pass Fee', bookingData.base);
         drawFeeRow('Total Amount', bookingData.total, true);
         drawFeeRow('Amount Paid (Full Payment)', bookingData.advance);
         drawFeeRow('Remaining Balance', 0);
       } else if (bookingData.durationDays === 15 || bookingData.balance === 0) {
-        // 15-Day Camp Program: 100% Full Payment upon registration
-        drawFeeRow('15-Day Camp Base Fee (per person)', bookingData.base);
+        // 100% Full Payment upon registration (15-Day Villa Camp & 30-Day Hostel Camp)
+        const durLabel = bookingData.durationDays ? `${bookingData.durationDays}-Day ` : '';
+        drawFeeRow(`${durLabel}Camp Base Fee (per person)`, bookingData.base);
         drawFeeRow('GST (18%)', bookingData.gst);
         drawFeeRow('Total Program Fee (incl. 18% GST)', bookingData.total, true);
         drawFeeRow('Amount Paid (100% Full Payment)', bookingData.advance);
