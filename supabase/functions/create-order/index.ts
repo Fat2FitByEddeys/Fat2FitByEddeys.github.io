@@ -4,9 +4,9 @@ const PACKAGES: Record<string, { label: string; base: number; finalPrice?: numbe
   // ------------------------------------------------------------------------
   // [NEW/UPDATED] FAT2FIT HOSTEL — FOUR SHARING (30 DAYS ONLY)
   // Brochure Price (Incl. 18% GST): ₹48,000 | Base (Excl. GST): ₹40,678
-  // 50% Advance: ₹24,000 | Remaining 50%: ₹24,000 on arrival (No 15-day option)
+  // 100% Full Payment in Advance: ₹48,000 (No 15-day option)
   // ------------------------------------------------------------------------
-  hostel4: { label: "Fat2Fit Hostel — Four Sharing (30 Days)", base: 40678, finalPrice: 48000, durationDays: 30, type: "camp" },
+  hostel4: { label: "Fat2Fit Hostel — Four Sharing (30 Days)", base: 40678, finalPrice: 48000, durationDays: 30, type: "camp", isFullPayment: true },
 
   /* ========================================================================
    * [COMMENTED OUT PER CLIENT REQUEST] HOSTEL PRIVATE, HOSTEL 15D, RESORT & OLD COZY VILLA
@@ -64,11 +64,11 @@ serve(async (req) => {
     let advance = pkg.base;
 
     if (pkg.durationDays === 15 || pkg.isFullPayment) {
-      // 15-Day Camp: 100% Full Payment of exact GST-inclusive finalPrice
+      // 15-Day Villa Camp & 30-Day Hostel Camp: 100% Full Payment of exact GST-inclusive finalPrice
       const total = pkg.finalPrice ? pkg.finalPrice : Math.round(pkg.base * 1.18);
       advance = total;
     } else {
-      // 30-Day Camp (Hostel & Villa): 50% advance on GST-inclusive finalPrice, remaining 50% on arrival
+      // 30-Day Villa Camp: 50% advance on GST-inclusive finalPrice, remaining 50% on arrival
       const total = pkg.finalPrice ? pkg.finalPrice : Math.round(pkg.base * 1.18);
       advance = Math.round(total / 2);
     }

@@ -170,8 +170,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         <h3>Hostel Pricing Plan (Excl. GST &rarr; Incl. 18% GST)</h3>
         <div class="modal-price-box">
-          <p><strong>30-Day Package &middot; Four Sharing:</strong> <span>₹40,678</span> <small>(<strong>₹48,000 incl. 18% GST</strong> &middot; 50% Advance: ₹24,000)</small></p>
-          <small>Includes stay, standard workouts &amp; vegetarian meals &middot; Laundry &amp; heater charges extra &middot; Remaining 50% (₹24,000) due on arrival</small>
+          <p><strong>30-Day Package &middot; Four Sharing:</strong> <span>₹40,678</span> <small>(<strong>₹48,000 incl. 18% GST</strong> &middot; 100% Full Payment)</small></p>
+          <small>Includes stay, standard workouts &amp; vegetarian meals &middot; Laundry &amp; heater charges extra &middot; 100% full payment (₹48,000) required in advance upon registration</small>
         </div>
       `,
     },
@@ -197,14 +197,14 @@ document.addEventListener("DOMContentLoaded", () => {
         <h3>This Is Not A Holiday. This Is A Weight Loss Reset.</h3>
         <p>
           An effective, comfortable residential weight-loss retreat inside our scenic Shimla Villa —
-          featuring twin-bed Double Sharing rooms (2 people sharing), customized meal planning,
+          featuring twin-bed Double Sharing rooms (2 people sharing), wholesome vegetarian meals,
           specialized exercises, rehabilitation &amp; corrective fitness sessions, plus Wi-Fi and power backup.
         </p>
 
         <h3>Key Program Highlights</h3>
         <ul>
           <li><strong>Accommodation:</strong> <strong>2 People Sharing one room</strong> with twin beds, attached modern washroom, wardrobe &amp; TV</li>
-          <li><strong>Nutrition:</strong> <strong>Customized meal planning</strong> (Vegetarian meals included: Breakfast 9:30 AM &middot; Dinner 7:30 PM)</li>
+          <li><strong>Nutrition:</strong> Wholesome <strong>Vegetarian meals</strong> included (Breakfast 9:30 AM &middot; Dinner 7:30 PM)</li>
           <li><strong>Specialized Coaching:</strong> Exercises tailored as per individual health conditions + <strong>rehabilitation &amp; corrective fitness sessions</strong> (Group of 12)</li>
           <li><strong>Villa Amenities:</strong> <strong>Wi-Fi / Internet facility</strong> &amp; <strong>Power backup</strong></li>
           <li><strong>Joining Dates &amp; Options:</strong> <strong>1st or 15th of every month</strong> &middot; Available in <strong>30-Day &amp; 15-Day</strong> durations (Sunday Off)</li>
@@ -246,7 +246,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <ul>
           <li><strong>Accommodation:</strong> <strong>Private Room (Single Occupancy)</strong> — Big Room &amp; Washroom with more privacy &amp; personal comfort</li>
           <li><strong>Workouts &amp; Rehab:</strong> Exclusive <strong>Group of 4 People</strong> + specialized exercises as per health conditions &amp; <strong>rehabilitation / corrective fitness sessions</strong></li>
-          <li><strong>Nutrition:</strong> <strong>Customized meal planning</strong> (Vegetarian nutrition tailored specifically to your body &amp; goals)</li>
+          <li><strong>Nutrition:</strong> <strong>Customized meal planning</strong> (Single Stay exclusive — vegetarian nutrition tailored specifically to your body &amp; goals)</li>
           <li><strong>Villa Amenities:</strong> <strong>Wi-Fi / Internet facility</strong> &amp; <strong>Power backup</strong></li>
           <li><strong>Joining Dates &amp; Options:</strong> <strong>1st or 15th batches</strong> &amp; <strong>Join ANY Date</strong> flexibility &middot; 30-Day &amp; 15-Day options (Sunday Off)</li>
         </ul>
@@ -963,14 +963,14 @@ document.addEventListener("DOMContentLoaded", () => {
     let advance = pkg.base;
     let balance = 0;
 
-    // [NEW/UPDATED] Pricing & Advance Payment Separation (Fat2Fit Villa Upgraded Prices):
-    // 1. Online Transformation Pass (online3m): One-time all-inclusive fee (No separate GST, 100% full payment)
-    // 2. 15-Day Villa Camp (villadouble15d, villa15d_premium): Base + 18% GST, Requires 100% FULL PAYMENT
-    //    upon registration (Advance = Total, Remaining Balance Due on Arrival = 0).
+    // [NEW/UPDATED] Pricing & Advance Payment Separation (Fat2Fit Hostel + Villa):
+    // 1. Online Transformation Pass: One-time all-inclusive fee (No separate GST, 100% full payment)
+    // 2. Full-Payment Camp Packages (Fat2Fit Hostel 30-Day & Villa 15-Day): Base + 18% GST, Requires 100% FULL PAYMENT
+    //    in advance upon registration (Advance = Total, Remaining Balance Due on Arrival = 0).
     // 3. 30-Day Villa Camp (villadouble30d, villapremium): Base + 18% GST,
     //    Requires 50% Advance now, with the remaining 50% balance due upon arrival at Fat2Fit Villa, Shimla.
     const isOnlineProgram = pkg.type === "online";
-    const is15DayCamp = pkg.durationDays === 15 || (pkg.type === "camp" && pkg.isFullPayment);
+    const isFullPayCamp = pkg.durationDays === 15 || (pkg.type === "camp" && !!pkg.isFullPayment);
 
     if (isOnlineProgram) {
       // 3-Month Online Pass: Full one-time payment
@@ -978,11 +978,11 @@ document.addEventListener("DOMContentLoaded", () => {
       total = pkg.base;
       advance = pkg.base;
       balance = 0;
-    } else if (is15DayCamp) {
-      // 15-Day Villa Camp: 100% Full Payment upon registration (exact GST-inclusive finalPrice)
+    } else if (isFullPayCamp) {
+      // 15-Day Villa Camp & 30-Day Hostel Camp: 100% Full Payment upon registration (exact GST-inclusive finalPrice)
       total = pkg.finalPrice ? pkg.finalPrice : pkg.base + Math.round(pkg.base * 0.18);
       gst = total - pkg.base;
-      advance = total; // 100% full payment required for 15-day camp
+      advance = total; // 100% full payment required in advance
       balance = 0;     // Balance due on arrival is ₹0
     } else {
       // 30-Day Villa Camp: 50% advance now & 50% on arrival (exact GST-inclusive finalPrice)
@@ -1007,6 +1007,7 @@ document.addEventListener("DOMContentLoaded", () => {
       packageLabel: pkg.label,
       durationDays: pkg.durationDays || (isOnlineProgram ? 90 : 30),
       isOnline: isOnlineProgram,
+      isFullPayment: isFullPayCamp,
       joiningType: pkg.joiningType || "fixed",
       month,
       day,
@@ -1046,7 +1047,7 @@ document.addEventListener("DOMContentLoaded", () => {
       : `${b.durationDays} Days ${isHostel ? "Hostel" : "Villa"} Camp`;
     const payNowLabel = b.isOnline
       ? "Full Payment"
-      : b.durationDays === 15
+      : b.balance === 0
       ? "100% Full Payment"
       : "50% Advance";
 
@@ -1147,12 +1148,12 @@ document.addEventListener("DOMContentLoaded", () => {
         amount: orderData.amount,
         currency: "INR",
         name: "Fat2Fit",
-        // [NEW/UPDATED] 15-Day Camp is 100% Full Payment; 30-Day Camp is 50% Advance
+        // [NEW/UPDATED] Hostel (30-Day) & Villa (15-Day) are 100% Full Payment; Villa (30-Day) is 50% Advance
         description: currentBooking.isOnline
           ? "3-Month Online Pass (Full Payment)"
-          : currentBooking.durationDays === 15
-          ? "15-Day Camp Full Payment (100%)"
-          : "30-Day Camp 50% Advance Payment",
+          : currentBooking.balance === 0
+          ? `${currentBooking.durationDays}-Day Camp Full Payment (100%)`
+          : `${currentBooking.durationDays}-Day Camp 50% Advance Payment`,
         order_id: orderData.order_id,
         prefill: {
           name: currentBooking.name,
