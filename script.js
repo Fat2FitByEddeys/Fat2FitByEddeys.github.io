@@ -621,7 +621,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("registrationForm");
   const formError = document.getElementById("regFormError");
   const packageSelect = document.getElementById("regPackage");
+  const gstinInput = document.getElementById("regGstin");
   const monthSelect = document.getElementById("regMonth");
+
+  if (gstinInput) {
+    gstinInput.addEventListener("input", () => {
+      gstinInput.value = gstinInput.value.toUpperCase().replace(/\s+/g, "");
+    });
+  }
   const campDatesRow = document.getElementById("campDatesRow");
   const customDateRow = document.getElementById("customDateRow");
   const customDateInput = document.getElementById("regCustomDate");
@@ -875,10 +882,17 @@ document.addEventListener("DOMContentLoaded", () => {
     const goal = document.getElementById("regGoal").value;
     const allergies = document.getElementById("regAllergies").value.trim() || "None declared";
     const additional = document.getElementById("regAdditional").value.trim() || "None";
+    const gstinRaw = gstinInput ? gstinInput.value.trim().toUpperCase().replace(/\s+/g, "") : "";
     const packageKey = packageSelect.value;
 
     if (!name || !email || !phone || !place || !age || !weight || !height || !packageKey) {
       formError.textContent = "Please fill in all required fields marked with an asterisk (*).";
+      return;
+    }
+
+    if (gstinRaw && !/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(gstinRaw)) {
+      formError.textContent = "Please enter a valid 15-character Indian GSTIN (e.g. 07FJKPS7637P1Z1), or leave it blank.";
+      if (gstinInput) gstinInput.focus();
       return;
     }
 
@@ -1003,6 +1017,7 @@ document.addEventListener("DOMContentLoaded", () => {
       goal,
       allergies,
       additional,
+      gstin: gstinRaw,
       packageKey,
       packageLabel: pkg.label,
       durationDays: pkg.durationDays || (isOnlineProgram ? 90 : 30),
@@ -1057,6 +1072,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <div class="reg-summary-row"><span>Name</span><span><strong>${escapeHtml(b.name)}</strong></span></div>
         <div class="reg-summary-row"><span>Email / Phone</span><span>${escapeHtml(b.email)} | ${escapeHtml(b.phone)}</span></div>
         <div class="reg-summary-row"><span>Age / City</span><span>${escapeHtml(b.age)} yrs &middot; ${escapeHtml(b.place)}</span></div>
+        ${b.gstin ? `<div class="reg-summary-row"><span>Customer GSTIN</span><span><strong>${escapeHtml(b.gstin)}</strong></span></div>` : ""}
         <div class="reg-summary-row"><span>Weight &amp; Height</span><span>${escapeHtml(b.weight)} &middot; ${escapeHtml(b.height)}</span></div>
         <div class="reg-summary-row"><span>Primary Goal</span><span>${escapeHtml(b.goal)}</span></div>
         <div class="reg-summary-row"><span>Diet / Allergies</span><span>${escapeHtml(b.allergies)}</span></div>
@@ -1121,11 +1137,17 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       await ensureRazorpayLoaded();
 
-      // 1. Create Razorpay order on backend
+      // 1. Create Razorpay order on backend (attach optional Customer GSTIN to order notes)
       const { data: orderData, error: orderError } = await supabaseClient.functions.invoke(
         "create-order",
         {
-          body: { packageKey: currentBooking.packageKey },
+          body: {
+            packageKey: currentBooking.packageKey,
+            gstin: currentBooking.gstin || "",
+            customerName: currentBooking.name,
+            customerEmail: currentBooking.email,
+            customerPhone: currentBooking.phone,
+          },
         }
       );
 
@@ -1159,6 +1181,11 @@ document.addEventListener("DOMContentLoaded", () => {
           name: currentBooking.name,
           email: currentBooking.email,
           contact: currentBooking.phone,
+        },
+        notes: {
+          package_key: currentBooking.packageKey,
+          booking_type: currentBooking.balance === 0 ? "full_payment" : "50_percent_advance",
+          ...(currentBooking.gstin ? { customer_gstin: currentBooking.gstin } : {}),
         },
         theme: {
           color: "#2c7a3f",
@@ -1310,6 +1337,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <div class="invoice-row"><span>Email</span><span>${escapeHtml(b.email)}</span></div>
           <div class="invoice-row"><span>Phone</span><span>${escapeHtml(b.phone)}</span></div>
           <div class="invoice-row"><span>City</span><span>${escapeHtml(b.place)}</span></div>
+          ${b.gstin ? `<div class="invoice-row"><span>Customer GSTIN</span><span><strong>${escapeHtml(b.gstin)}</strong></span></div>` : ""}
           <div class="invoice-row"><span>Age / Weight / Height</span><span>${escapeHtml(b.age)} yrs &middot; ${escapeHtml(b.weight)} &middot; ${escapeHtml(b.height)}</span></div>
           <div class="invoice-row"><span>Primary Goal</span><span>${escapeHtml(b.goal)}</span></div>
           <div class="invoice-row"><span>Diet / Allergies</span><span>${escapeHtml(b.allergies)}</span></div>
@@ -1388,6 +1416,7 @@ document.addEventListener("DOMContentLoaded", () => {
       `Email: ${b.email}`,
       `Phone: ${b.phone}`,
       `City: ${b.place}`,
+      b.gstin ? `Customer GSTIN: ${b.gstin}` : null,
       `Age: ${b.age}`,
       `Weight: ${b.weight}`,
       `Height: ${b.height}`,

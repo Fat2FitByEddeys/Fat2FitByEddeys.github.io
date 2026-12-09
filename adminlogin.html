@@ -1434,6 +1434,13 @@
       filterMonth.value = currentVal;
     }
 
+    function extractBookingGstin(b) {
+      if (b && b.gstin) return String(b.gstin).trim().toUpperCase();
+      const info = String((b && b.additional_info) || "");
+      const m = info.match(/\[Customer GSTIN:\s*([0-9A-Z]{15})\]/i);
+      return m ? m[1].toUpperCase() : "";
+    }
+
     function applyFilters() {
       const q = filterSearch.value.trim().toLowerCase();
       const progFilter = filterProgram.value.toLowerCase();
@@ -1451,7 +1458,8 @@
           const matchBookingId = (b.booking_id || "").toLowerCase().includes(q);
           const matchPaymentId = (b.payment_id || "").toLowerCase().includes(q);
           const matchGoal = (b.goal || "").toLowerCase().includes(q);
-          if (!matchName && !matchEmail && !matchPhone && !matchPlace && !matchBookingId && !matchPaymentId && !matchGoal) {
+          const matchGstin = extractBookingGstin(b).toLowerCase().includes(q);
+          if (!matchName && !matchEmail && !matchPhone && !matchPlace && !matchBookingId && !matchPaymentId && !matchGoal && !matchGstin) {
             return false;
           }
         }
@@ -1547,6 +1555,7 @@
 
         const balanceNum = Number(b.balance_due) || 0;
         const bId = b.booking_id || "FTF-LEGACY";
+        const clientGstin = extractBookingGstin(b);
 
         tr.innerHTML = `
           <td>
@@ -1561,7 +1570,7 @@
                 &middot;
                 <span>${escapeHtml(b.place || "")} (${escapeHtml(b.age ? b.age + 'y' : '')})</span>
               </div>
-              <div class="date-sub">${escapeHtml(b.email || "")}</div>
+              <div class="date-sub">${escapeHtml(b.email || "")}${clientGstin ? ` &middot; <strong>GSTIN: ${escapeHtml(clientGstin)}</strong>` : ""}</div>
             </div>
           </td>
           <td>
@@ -1670,6 +1679,10 @@
             <div class="detail-item">
               <label>City &amp; Age</label>
               <span>${escapeHtml(b.place || "—")} &middot; ${escapeHtml(b.age ? b.age + ' years' : '—')}</span>
+            </div>
+            <div class="detail-item full-width">
+              <label>Customer GSTIN (Optional B2B)</label>
+              <span style="font-family: monospace;">${escapeHtml(extractBookingGstin(b) || "Not provided (B2C)")}</span>
             </div>
           </div>
         </div>
@@ -1813,6 +1826,7 @@
         "Phone",
         "Email",
         "City",
+        "Customer GSTIN",
         "Age",
         "Weight (kg)",
         "Height",
@@ -1839,6 +1853,7 @@
           csvEscape(b.phone || ""),
           csvEscape(b.email || ""),
           csvEscape(b.place || ""),
+          csvEscape(extractBookingGstin(b) || ""),
           csvEscape(b.age || ""),
           csvEscape(b.weight || ""),
           csvEscape(b.height || ""),
