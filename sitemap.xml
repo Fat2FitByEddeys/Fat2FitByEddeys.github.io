@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://fat2fitbyeddeys.com/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -27,8 +27,16 @@
       <image:title>Coach Aditya Sharma - Founder of Fat2Fit by Eddey's</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://fat2fitbyeddeys.com/assets/RouteMap.jpeg</image:loc>
-      <image:title>Route Map to Fat2Fit Camp off NH5 Shoghi Shimla Pincode 171219</image:title>
+      <image:loc>https://fat2fitbyeddeys.com/assets/location-retreat-sign.jpg</image:loc>
+      <image:title>Fat2Fit Retreat Shimla Bootcamp Pine Hill Location</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fat2fitbyeddeys.com/assets/location-terrace-gym.jpg</image:loc>
+      <image:title>Fat2Fit Shimla Outdoor Terrace Cardio and Training Walkway</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://fat2fitbyeddeys.com/assets/location-pine-trail.jpg</image:loc>
+      <image:title>Pine Forest Ridge and Walking Trail at Fat2Fit Camp Shoghi Shimla</image:title>
     </image:image>
   </url>
 </urlset>

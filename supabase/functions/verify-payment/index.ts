@@ -47,8 +47,11 @@ serve(async (req) => {
       auth: { persistSession: false },
     });
 
-    // [NEW/UPDATED] Support flexible "Join Any Date" (Single Premium) as well as "1st / 15th" batches (Double Sharing)
-    // Note: Hostel & Resort packages are commented out in create-order/index.ts; only Villa & Online packages are active.
+    // Normalize optional Customer GSTIN
+    const customerGstin = typeof bookingData.gstin === 'string'
+      ? bookingData.gstin.trim().toUpperCase().replace(/\s+/g, '')
+      : '';
+
     const joiningDateStr = bookingData.isOnline
       ? (bookingData.month || "Immediate Activation")
       : (bookingData.scheduleDisplay || `${bookingData.month || ""} ${bookingData.day === "1" ? "1st" : bookingData.day === "15" ? "15th" : bookingData.day || ""}`.trim());
@@ -70,25 +73,45 @@ serve(async (req) => {
       status: 'confirmed'
     };
 
-    // Try full insert with health profile first
+    // Try full insert with health profile + gstin column first
     const fullPayload = {
       ...basePayload,
       weight: bookingData.weight || null,
       height: bookingData.height || null,
       goal: bookingData.goal || null,
       allergies: bookingData.allergies || null,
-      additional_info: bookingData.additional || null
+      additional_info: bookingData.additional || null,
+      gstin: customerGstin || null,
     };
 
     let { data: insertedData, error: dbError } = await supabase.from('bookings').insert([fullPayload]).select();
 
     if (dbError) {
-      console.warn("Retrying DB insert with base fields:", dbError.message);
-      const fallback = await supabase.from('bookings').insert([basePayload]).select();
-      if (fallback.error) {
-        console.error("DB Insert Fallback Error:", fallback.error);
+      // Fallback: if 'gstin' column is not migrated yet on bookings table, preserve GSTIN inside additional_info
+      console.warn("Retrying DB insert without dedicated gstin column:", dbError.message);
+      const additionalWithGstin = customerGstin
+        ? `${bookingData.additional && bookingData.additional !== 'None' ? bookingData.additional + ' | ' : ''}[Customer GSTIN: ${customerGstin}]`
+        : (bookingData.additional || null);
+
+      const fullPayloadFallback = {
+        ...basePayload,
+        weight: bookingData.weight || null,
+        height: bookingData.height || null,
+        goal: bookingData.goal || null,
+        allergies: bookingData.allergies || null,
+        additional_info: additionalWithGstin,
+      };
+      const midRetry = await supabase.from('bookings').insert([fullPayloadFallback]).select();
+      if (midRetry.error) {
+        console.warn("Retrying DB insert with base fields:", midRetry.error.message);
+        const fallback = await supabase.from('bookings').insert([basePayload]).select();
+        if (fallback.error) {
+          console.error("DB Insert Fallback Error:", fallback.error);
+        } else {
+          console.log("DB Insert succeeded with base fields:", fallback.data);
+        }
       } else {
-        console.log("DB Insert succeeded with base fields:", fallback.data);
+        console.log("DB Insert succeeded with health fields (+ GSTIN note):", midRetry.data);
       }
     } else {
       console.log("DB Insert succeeded with full fields:", insertedData);
@@ -204,6 +227,8 @@ serve(async (req) => {
       drawColRow('Weight / Height', `${bookingData.weight || 'N/A'} / ${bookingData.height || 'N/A'}`, 'Age', bookingData.age, cy);
       cy -= 18;
       drawColRow('Goal', bookingData.goal || 'General Health', 'Diet/Allergies', bookingData.allergies || 'None', cy);
+      cy -= 18;
+      drawColRow('Supplier GSTIN', '07FJKPS7637P1Z1', 'Client GSTIN', customerGstin || 'N/A (B2C)', cy);
 
       // Program Details Box
       cy = height - 425;
@@ -326,6 +351,13 @@ serve(async (req) => {
     const gmailPassword = Deno.env.get('GMAIL_APP_PASSWORD'); 
 
     if (gmailUser && gmailPassword) {
+      const esc = (val: any) => String(val ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+
       const customerHtml = `
         <div style="font-family: sans-serif; max-width: 620px; margin: 0 auto; color: #222; border: 1px solid #eee; border-radius: 10px; overflow: hidden;">
           <div style="background: #c0272d; color: white; padding: 25px; text-align: center;">
@@ -333,18 +365,20 @@ serve(async (req) => {
             <p style="margin: 5px 0 0; opacity: 0.9;">Fat2Fit Weight Loss Reset</p>
           </div>
           <div style="padding: 25px;">
-            <p>Hi <strong>${bookingData.name}</strong>,</p>
-            <p>Your payment of <strong>₹${bookingData.advance}</strong> for <strong>${bookingData.packageLabel}</strong> has been successfully processed.</p>
+            <p>Hi <strong>${esc(bookingData.name)}</strong>,</p>
+            <p>Your payment of <strong>₹${esc(bookingData.advance)}</strong> for <strong>${esc(bookingData.packageLabel)}</strong> has been successfully processed.</p>
             
             <div style="background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 8px; padding: 18px; margin: 20px 0;">
               <h4 style="margin: 0 0 10px; color: #c0272d;">Assessment & Profile Summary</h4>
-              <p style="margin: 4px 0;"><strong>City:</strong> ${bookingData.place}</p>
-              <p style="margin: 4px 0;"><strong>Age:</strong> ${bookingData.age} years | <strong>Weight:</strong> ${bookingData.weight || 'N/A'} | <strong>Height:</strong> ${bookingData.height || 'N/A'}</p>
-              <p style="margin: 4px 0;"><strong>Goal:</strong> ${bookingData.goal || 'Weight Loss'}</p>
-              <p style="margin: 4px 0;"><strong>Allergies / Diet:</strong> ${bookingData.allergies || 'None declared'}</p>
-              <p style="margin: 4px 0;"><strong>Batch / Joining Date:</strong> ${bookingData.isOnline ? 'Immediate Online Access' : joiningDateStr}</p>
-              <p style="margin: 4px 0;"><strong>Amount Paid:</strong> ₹${bookingData.advance} ${bookingData.balance > 0 ? '(50% Advance)' : '(100% Full Payment)'}</p>
-              ${bookingData.balance > 0 ? `<p style="margin: 4px 0;"><strong>Remaining Balance:</strong> ₹${bookingData.balance} (due upon arrival)</p>` : '<p style="margin: 4px 0;"><strong>Remaining Balance:</strong> ₹0 (Paid in Full)</p>'}
+              <p style="margin: 4px 0;"><strong>City:</strong> ${esc(bookingData.place)}</p>
+              <p style="margin: 4px 0;"><strong>Age:</strong> ${esc(bookingData.age)} years | <strong>Weight:</strong> ${esc(bookingData.weight || 'N/A')} | <strong>Height:</strong> ${esc(bookingData.height || 'N/A')}</p>
+              ${customerGstin ? `<p style="margin: 4px 0;"><strong>Customer GSTIN:</strong> ${esc(customerGstin)}</p>` : ''}
+              <p style="margin: 4px 0;"><strong>Goal:</strong> ${esc(bookingData.goal || 'Weight Loss')}</p>
+              <p style="margin: 4px 0;"><strong>Allergies / Diet:</strong> ${esc(bookingData.allergies || 'None declared')}</p>
+              <p style="margin: 4px 0;"><strong>Batch / Joining Date:</strong> ${bookingData.isOnline ? 'Immediate Online Access' : esc(joiningDateStr)}</p>
+              <p style="margin: 4px 0;"><strong>Amount Paid:</strong> ₹${esc(bookingData.advance)} ${bookingData.balance > 0 ? '(50% Advance)' : '(100% Full Payment)'}</p>
+              ${bookingData.balance > 0 ? `<p style="margin: 4px 0;"><strong>Remaining Balance:</strong> ₹${esc(bookingData.balance)} (due upon arrival)</p>` : '<p style="margin: 4px 0;"><strong>Remaining Balance:</strong> ₹0 (Paid in Full)</p>'}
+              <p style="margin: 4px 0;"><strong>Payment ID:</strong> ${esc(razorpay_payment_id)} | <strong>Supplier GSTIN:</strong> 07FJKPS7637P1Z1</p>
             </div>
 
             <p>Your official tax invoice & receipt is attached to this email as a PDF.</p>
@@ -364,19 +398,20 @@ serve(async (req) => {
           <div style="padding: 25px;">
             <p>A new client has completed registration and payment:</p>
             <ul style="line-height: 1.8;">
-              <li><strong>Name:</strong> ${bookingData.name}</li>
-              <li><strong>Email:</strong> ${bookingData.email}</li>
-              <li><strong>Phone:</strong> ${bookingData.phone}</li>
-              <li><strong>City:</strong> ${bookingData.place}</li>
-              <li><strong>Age / Weight / Height:</strong> ${bookingData.age} yrs / ${bookingData.weight} / ${bookingData.height}</li>
-              <li><strong>Primary Goal:</strong> ${bookingData.goal}</li>
-              <li><strong>Diet / Allergies:</strong> ${bookingData.allergies}</li>
-              <li><strong>Medical / Health Notes:</strong> ${bookingData.additional}</li>
-              <li><strong>Package:</strong> ${bookingData.packageLabel}</li>
-              <li><strong>Batch / Schedule:</strong> ${joiningDateStr}</li>
-              <li><strong>Amount Paid:</strong> ₹${bookingData.advance} ${bookingData.balance > 0 ? '(50% Advance)' : '(100% Full Payment)'}</li>
-              <li><strong>Balance Due:</strong> ${bookingData.balance > 0 ? `₹${bookingData.balance} (due upon arrival)` : '₹0 (Paid in Full)'}</li>
-              <li><strong>Razorpay Payment ID:</strong> ${razorpay_payment_id}</li>
+              <li><strong>Name:</strong> ${esc(bookingData.name)}</li>
+              <li><strong>Email:</strong> ${esc(bookingData.email)}</li>
+              <li><strong>Phone:</strong> ${esc(bookingData.phone)}</li>
+              <li><strong>City:</strong> ${esc(bookingData.place)}</li>
+              <li><strong>Customer GSTIN:</strong> ${customerGstin ? esc(customerGstin) : 'Not provided (B2C)'}</li>
+              <li><strong>Age / Weight / Height:</strong> ${esc(bookingData.age)} yrs / ${esc(bookingData.weight)} / ${esc(bookingData.height)}</li>
+              <li><strong>Primary Goal:</strong> ${esc(bookingData.goal)}</li>
+              <li><strong>Diet / Allergies:</strong> ${esc(bookingData.allergies)}</li>
+              <li><strong>Medical / Health Notes:</strong> ${esc(bookingData.additional)}</li>
+              <li><strong>Package:</strong> ${esc(bookingData.packageLabel)}</li>
+              <li><strong>Batch / Schedule:</strong> ${esc(joiningDateStr)}</li>
+              <li><strong>Amount Paid:</strong> ₹${esc(bookingData.advance)} ${bookingData.balance > 0 ? '(50% Advance)' : '(100% Full Payment)'}</li>
+              <li><strong>Balance Due:</strong> ${bookingData.balance > 0 ? `₹${esc(bookingData.balance)} (due upon arrival)` : '₹0 (Paid in Full)'}</li>
+              <li><strong>Razorpay Payment ID:</strong> ${esc(razorpay_payment_id)}</li>
             </ul>
             <p>The client's generated invoice is attached.</p>
           </div>

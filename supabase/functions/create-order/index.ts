@@ -54,10 +54,15 @@ serve(async (req) => {
   }
 
   try {
-    const { packageKey } = await req.json();
+    const { packageKey, gstin, customerName, customerEmail, customerPhone } = await req.json();
 
     if (!packageKey || !PACKAGES[packageKey]) {
       throw new Error(`Invalid package selected: ${packageKey}`);
+    }
+
+    const cleanGstin = typeof gstin === 'string' ? gstin.trim().toUpperCase().replace(/\s+/g, '') : '';
+    if (cleanGstin && !/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(cleanGstin)) {
+      throw new Error('Invalid Customer GSTIN format. Expected 15-character alphanumeric GSTIN.');
     }
 
     const pkg = PACKAGES[packageKey];
@@ -83,6 +88,18 @@ serve(async (req) => {
       throw new Error('Razorpay keys are not configured in backend');
     }
 
+    // Attach package & optional Customer GSTIN to Razorpay Order notes so it reflects in the transaction record
+    const orderNotes: Record<string, string> = {
+      package_key: String(packageKey).slice(0, 60),
+      package_label: pkg.label.slice(0, 120),
+    };
+    if (cleanGstin) {
+      orderNotes.customer_gstin = cleanGstin;
+    }
+    if (customerName) orderNotes.customer_name = String(customerName).trim().slice(0, 120);
+    if (customerEmail) orderNotes.customer_email = String(customerEmail).trim().slice(0, 120);
+    if (customerPhone) orderNotes.customer_phone = String(customerPhone).trim().slice(0, 40);
+
     // Call Razorpay API to create an order
     const orderResponse = await fetch('https://api.razorpay.com/v1/orders', {
       method: 'POST',
@@ -93,7 +110,8 @@ serve(async (req) => {
       body: JSON.stringify({
         amount: amountInPaise,
         currency: 'INR',
-        receipt: `receipt_${Date.now()}`
+        receipt: `receipt_${Date.now()}`,
+        notes: orderNotes,
       }),
     });
 
@@ -105,7 +123,7 @@ serve(async (req) => {
     }
 
     return new Response(
-      JSON.stringify({ order_id: orderData.id, amount: orderData.amount }),
+      JSON.stringify({ order_id: orderData.id, amount: orderData.amount, gstin: cleanGstin }),
       { headers: { ...corsHeaders, "Content-Type": "application/json" } }
     );
   } catch (error) {
