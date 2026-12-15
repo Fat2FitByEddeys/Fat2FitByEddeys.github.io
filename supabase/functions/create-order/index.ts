@@ -1,12 +1,13 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts"
 
 const PACKAGES: Record<string, { label: string; base: number; finalPrice?: number; durationDays?: number; type?: string; isFullPayment?: boolean }> = {
-  // ------------------------------------------------------------------------
-  // [NEW/UPDATED] FAT2FIT HOSTEL — FOUR SHARING (30 DAYS ONLY)
-  // Brochure Price (Incl. 18% GST): ₹48,000 | Base (Excl. GST): ₹40,678
-  // 100% Full Payment in Advance: ₹48,000 (No 15-day option)
-  // ------------------------------------------------------------------------
-  hostel4: { label: "Fat2Fit Hostel — Four Sharing (30 Days)", base: 40678, finalPrice: 48000, durationDays: 30, type: "camp", isFullPayment: true },
+  /* ========================================================================
+   * [COMMENTED OUT PER CLIENT REQUEST] FAT2FIT HOSTEL — FOUR SHARING (30 DAYS ONLY)
+   * Brochure Price (Incl. 18% GST): ₹48,000 | Base (Excl. GST): ₹40,678
+   * 100% Full Payment in Advance: ₹48,000 (No 15-day option)
+   *
+   * hostel4: { label: "Fat2Fit Hostel — Four Sharing (30 Days)", base: 40678, finalPrice: 48000, durationDays: 30, type: "camp", isFullPayment: true },
+   * ======================================================================== */
 
   /* ========================================================================
    * [COMMENTED OUT PER CLIENT REQUEST] HOSTEL PRIVATE, HOSTEL 15D, RESORT & OLD COZY VILLA

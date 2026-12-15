@@ -13,24 +13,25 @@
 
 (function () {
   const PACKAGES = {
-    // ------------------------------------------------------------------------
-    // [NEW/UPDATED] FAT2FIT HOSTEL — FOUR SHARING (30 DAYS ONLY)
-    // Brochure Price (Incl. 18% GST): ₹48,000 | Reverse-calculated Base (Excl. GST): ₹40,678
-    // Payment: 100% Full Payment in Advance (₹48,000) | Remaining Balance: ₹0
-    // Rules: 4 people sharing · Basic weight-loss program · Veg meals · No Wi-Fi · No power backup
-    // Joining: Strictly 1st of every month only (No 15-day option)
-    // ------------------------------------------------------------------------
-    hostel4: {
-      label: "Fat2Fit Hostel — Four Sharing (30 Days)",
-      base: 40678,
-      finalPrice: 48000,
-      durationDays: 30,
-      type: "camp",
-      tier: "hostel",
-      joiningType: "first_only", // Strictly 1st of every month only
-      isFullPayment: true,
-      desc: "per person / 30 days · Four Sharing Room · (₹48,000 incl. 18% GST · 100% Full Payment)",
-    },
+    /* ========================================================================
+     * [COMMENTED OUT PER CLIENT REQUEST] FAT2FIT HOSTEL — FOUR SHARING (30 DAYS ONLY)
+     * Brochure Price (Incl. 18% GST): ₹48,000 | Reverse-calculated Base (Excl. GST): ₹40,678
+     * Payment: 100% Full Payment in Advance (₹48,000) | Remaining Balance: ₹0
+     * Rules: 4 people sharing · Basic weight-loss program · Veg meals · No Wi-Fi · No power backup
+     * Joining: Strictly 1st of every month only (No 15-day option)
+     *
+     * hostel4: {
+     *   label: "Fat2Fit Hostel — Four Sharing (30 Days)",
+     *   base: 40678,
+     *   finalPrice: 48000,
+     *   durationDays: 30,
+     *   type: "camp",
+     *   tier: "hostel",
+     *   joiningType: "first_only", // Strictly 1st of every month only
+     *   isFullPayment: true,
+     *   desc: "per person / 30 days · Four Sharing Room · (₹48,000 incl. 18% GST · 100% Full Payment)",
+     * },
+     * ======================================================================== */
 
     /* ========================================================================
      * [COMMENTED OUT PER CLIENT REQUEST] HOSTEL PRIVATE, HOSTEL 15D, RESORT & OLD COZY VILLA
