@@ -18,8 +18,8 @@ const F2FAnalytics = {
     // [NEW/UPDATED] Fallback package prices matching Fat2Fit Hostel + Villa Prices
     // Note: Resort & old Cozy Villa / Hostel 15d options remain commented out per client request.
     const fallbackPrices = {
-      hostel4: 40678,
       /* [COMMENTED OUT PER CLIENT REQUEST]
+      hostel4: 40678,
       hostel1: 90000,
       villacozy: 121000,
       resortsingle: 235000,
@@ -142,7 +142,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const programRegisterBtn = document.getElementById("programRegisterBtn");
 
   const programData = {
-    // [UNCOMMENTED & UPDATED] HOSTEL — FOUR SHARING MODAL DETAILS & PRE-EXISTING HOSTEL PHOTOS
+    /* ========================================================================
+     * [COMMENTED OUT PER CLIENT REQUEST] HOSTEL — FOUR SHARING MODAL DETAILS & PRE-EXISTING HOSTEL PHOTOS
+     * Uncomment if Hostel Four Sharing tier is re-enabled.
+     *
     "hostel-program": {
       packageKey: "hostel4",
       title: "Fat2Fit Hostel — Four Sharing (30-Day Program Only)",
@@ -175,6 +178,7 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
       `,
     },
+     * ======================================================================== */
 
     /* ========================================================================
      * [COMMENTED OUT PER CLIENT REQUEST] RESORT MODAL DETAILS
